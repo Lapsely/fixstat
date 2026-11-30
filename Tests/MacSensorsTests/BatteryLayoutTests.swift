@@ -76,4 +76,20 @@ import Testing
         let check = PartCheck.battery(b, model: "Mac14,2", reference: PartsReference(batteries: [:], adapters: []))
         #expect(check.items.first { $0.id == "gaugeData" }?.status == .info)
     }
+    /// Mojave on a 2-cell MacBookAir6,2 publishes four cell slots and no Qmax list (values from a lab dump).
+    @Test func mojaveUnusedCellSlotsAreDropped() {
+        let props: [String: Any] = [
+            "Voltage": 8257, "CycleCount": 1771, "DesignCapacity": 7150, "DeviceName": "bq20z451",
+            "CellVoltage": [4129, 4128, 0, 0],
+            "BatteryData": ["Voltage": 7849, "DesignCapacity": 7150, "QmaxCell0": 15895, "QmaxCell1": 6679, "CycleCount": 1771],
+        ]
+        let b = BatteryReader.parse(props, includeSerial: false)
+        #expect(b.cellVoltages == [4129, 4128])
+        #expect(b.cellImbalance == 1)
+        // A real dead cell keeps its slot: the others do not make up the pack voltage.
+        var dead = props
+        dead["Voltage"] = 12400
+        dead["CellVoltage"] = [4129, 4128, 0]
+        #expect(BatteryReader.parse(dead, includeSerial: false).cellVoltages == [4129, 4128, 0])
+    }
 }

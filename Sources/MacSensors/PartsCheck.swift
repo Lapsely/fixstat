@@ -153,8 +153,11 @@ public struct PartCheck: Codable, Sendable, Equatable {
     static let packAgeMarginYears = 1.0
 
     /// `modelYear`: the year of the Mac's marketing name (`SystemInfo.modelYear`).
+    /// `macOSMajor`: macOS before 11 (Mojave on a MacBookAir6,2) does not publish the gauge's Qmax list,
+    /// lifetime record or chemistry, whatever the pack.
     public static func battery(_ b: BatteryInfo, model: String, modelYear: Int? = nil, reference: PartsReference,
-                               now: Date = Date()) -> PartCheck {
+                               now: Date = Date(),
+                               macOSMajor: Int = ProcessInfo.processInfo.operatingSystemVersion.majorVersion) -> PartCheck {
         var items: [Item] = []
         let ref = reference.batteries[model]
         let gauge = b.gaugeDeviceName ?? ""
@@ -205,6 +208,9 @@ public struct PartCheck: Codable, Sendable, Equatable {
             items.append(Item(id: "gaugeData", status: .pass, detail: ""))
         } else if unreadable {
             items.append(Item(id: "gaugeData", status: .info, detail: ""))
+        } else if macOSMajor < 11 {
+            // This macOS keeps the data to itself: no evidence either way.
+            items.append(Item(id: "gaugeData", status: .info, detail: missing.joined(separator: ",")))
         } else if missing == ["resistance"] {
             // Only the resistance table: some macOS versions leave it out for genuine packs (Big Sur on a
             // MacBookPro13,2 with a genuine pack), but a clone gauge may not keep one either.

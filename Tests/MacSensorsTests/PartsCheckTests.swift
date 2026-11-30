@@ -170,4 +170,14 @@ import Testing
         #expect(MacOSBatteryHealth(condition: nil, maximumCapacity: "%77").maximumCapacityPercent == 77)
         #expect(MacOSBatteryHealth(condition: nil, maximumCapacity: "–").maximumCapacityPercent == nil)
     }
+    @Test func oldMacOSHidesTheGaugeData() {
+        var b = Self.genuineBattery
+        b.cellQmax = nil
+        b.cellResistance = nil
+        b.lifetime = nil
+        let mojave = PartCheck.battery(b, model: "MacBookAir10,1", reference: Self.reference, macOSMajor: 10)
+        #expect(mojave.items.first { $0.id == "gaugeData" }?.status == .info)
+        let current = PartCheck.battery(b, model: "MacBookAir10,1", reference: Self.reference, macOSMajor: 15)
+        #expect(current.items.first { $0.id == "gaugeData" }?.status == .warn)
+    }
 }

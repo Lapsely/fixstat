@@ -406,7 +406,14 @@ public enum BatteryReader {
         info.timeToEmpty = time("AvgTimeToEmpty")
         info.timeRemaining = time("TimeRemaining")
 
-        let cells = data.intArray("CellVoltage") ?? props.intArray("CellVoltage")
+        var cells = data.intArray("CellVoltage") ?? props.intArray("CellVoltage")
+        // Older macOS publishes four slots whatever the pack (Mojave on a 2-cell MacBookAir6,2:
+        // 4129, 4128, 0, 0): trailing zeros are unused slots when the other cells make up the pack voltage.
+        if let all = cells, let last = all.lastIndex(where: { $0 != 0 }), last < all.count - 1,
+           let pack = props.int("Voltage"), pack > 0 {
+            let used = Array(all[...last])
+            if abs(used.reduce(0, +) - pack) <= pack / 10 { cells = used }
+        }
         if let cells, !cells.isEmpty {
             info.cellVoltages = cells
             if let lo = cells.min(), let hi = cells.max() {

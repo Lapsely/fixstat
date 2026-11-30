@@ -144,7 +144,10 @@ individual cores. Never name them per core ("P-core 1"). Use ids like
   WeightedRa, DOD0); `BatteryReader.properties()` fills the classic layout from them (macOS
   11–26 publish everything on the battery node). Health = `AppleRawMaxCapacity / DesignCapacity`;
   `CurrentCapacity/MaxCapacity` is % on Apple Silicon and mAh on Intel (the ratio works
-  for both). Cell voltages in `BatteryData.CellVoltage`.
+  for both). Cell voltages in `BatteryData.CellVoltage`. Mojave (MacBookAir6,2, 10.14.6) publishes four
+  `CellVoltage` slots on the battery node (4129, 4128, 0, 0 on a 2-cell pack): trailing zeros are dropped
+  when the other cells make up the pack voltage; its `BatteryData` has `QmaxCell0/1` (cell 0 implausible,
+  not read), no `Qmax` list, lifetime record or chemistry, so before macOS 11 missing gauge data is info.
 - Real adapter input power is `PowerTelemetryData.SystemPowerIn` (Apple Silicon only).
   Telemetry `BatteryPower` is negative both while charging and discharging, and
   `SystemLoad` = SystemPowerIn − BatteryPower, so neither is used directly; system power
