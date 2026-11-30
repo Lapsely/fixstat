@@ -41,7 +41,28 @@ public enum CrashText {
         case "power": L("Power management")
         case "usb": L("USB-C / ports")
         case "wireless": L("Wi-Fi / Bluetooth")
+        case "t2": L("T2 chip")
         default: id
         }
+    }
+
+    /// "One bit off (bit 55)" for a panic with flipped bits, nil otherwise.
+    public static func flippedBitsTag(_ panic: PanicReport) -> String? {
+        let bits = panic.flippedBits
+        guard !bits.isEmpty else { return nil }
+        let list = bits.map { String($0) }.joined(separator: ", ")
+        return bits.count == 1 ? L("One bit off (bit %@)", list) : L("One bit off (bits %@)", list)
+    }
+
+    /// What the panics together say about memory: panics whose values are one bit away from valid ones.
+    /// Nil when none has such a value; `problem` when two or more do.
+    public static func memoryFinding(_ panics: [PanicReport]) -> (text: String, problem: Bool)? {
+        let flipped = panics.filter { !$0.flippedBits.isEmpty }
+        guard !flipped.isEmpty else { return nil }
+        let bits = Set(flipped.flatMap(\.flippedBits)).sorted().map { String($0) }.joined(separator: ", ")
+        if flipped.count == 1 {
+            return (L("One panic holds a value that is one bit away from a valid one (bit %@). That can be a memory fault (RAM, its supply or the memory controller), but a single one can also be a software bug.", bits), false)
+        }
+        return (L("%1$lld panics hold values that are one bit away from valid ones (bits %2$@). That is typical of a memory fault (RAM, its supply or the memory controller), not of software: run a memory test and check the memory supply rails.", flipped.count, bits), true)
     }
 }

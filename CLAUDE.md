@@ -369,6 +369,16 @@ individual cores. Never name them per core ("P-core 1"). Use ids like
   contain the computer name — never show them); "Previous shutdown cause" from
   `/usr/bin/log` (zsh has a `log` builtin — always use the full path). Code meanings are
   community knowledge, labeled as such.
+  Intel T2 Macs may keep a macOS panic only in `DiagnosticReports/ProxiedDevice-Bridge` (the T2's copy, `caused_by`
+  "macos": its `panicString` says only "macOS panic detected", the panic is `macOSPanicString`); a T2 panic of its
+  own is area "t2". The same panic kept twice (macOS + T2, within 10 min) counts once. The area is guessed from the
+  text before Intel's "loaded kexts:" list (IONVMeFamily there made every Intel panic "SSD"). Single-bit errors
+  (`PanicReport.flippedBits`): a freed element "modified after free" by a one-bit value, or an Intel kernel trap
+  register holding an address one bit from a canonical kernel address (0xff7fff95… for 0xffffff95…); arm64 dumps
+  are not judged (signed pointers). Two or more such panics = memory fault suspected (a customer MacBookPro16,1:
+  five panics in five processes, bits 55 / 55 / 48). `-FixStatPanicDirectory PATH` adds a copied folder.
+  `shutdown_stall` reports (binary; `spindump -i FILE -o OUT` reads them without root) are written by healthy Macs
+  too (this M1, Wi-Fi driver among the last processes) and are not used.
 - Originality check: `SensorMaps/parts.json` (known-genuine reference values) +
   evidence rules in `PartCheck`; verdicts consistent / suspicious / unknown, never "proof".
   Clone gauge fingerprint (`PartCheck.cloneLifetimes`): aftermarket packs of four Intel MacBook Pros

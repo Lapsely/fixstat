@@ -161,6 +161,16 @@
         }
       }
     },
+    "%1$lld panics hold values that are one bit away from valid ones (bits %2$@). That is typical of a memory fault (RAM, its supply or the memory controller), not of software: run a memory test and check the memory supply rails." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld panikte geçerli değerlerden tek biti farklı değerler var (bit %2$@). Bu yazılımın değil, bellek arızasının tipik izidir (RAM, beslemesi ya da bellek denetleyicisi): bellek testi yapın ve bellek besleme hatlarını kontrol edin."
+          }
+        }
+      }
+    },
     "%1$lld read / write errors, %2$lld retries" : {
       "localizations" : {
         "tr" : {
@@ -6802,12 +6812,42 @@
         }
       }
     },
+    "One bit off (bit %@)" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek bit hatası (bit %@)"
+          }
+        }
+      }
+    },
+    "One bit off (bits %@)" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek bit hatası (bit %@)"
+          }
+        }
+      }
+    },
     "One output of the power management IC (PMU): a buck converter (b) or an LDO regulator (l) feeding one part of the board. Which part depends on the chip (on the M1, buck 0 feeds the performance CPU cores and buck 1 the GPU). A rail that draws current at idle while the others are quiet points at a leak or a short on that part of the board." : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Güç yönetim entegresinin (PMU) bir çıkışı: kartın bir bölümünü besleyen bir buck dönüştürücü (b) ya da LDO regülatör (l). Hangi bölüm olduğu çipe göre değişir (M1'de buck 0 performans CPU çekirdeklerini, buck 1 GPU'yu besler). Diğerleri sakinken boşta akım çeken bir hat, kartın o bölümünde kaçak ya da kısa devreyi gösterir."
+          }
+        }
+      }
+    },
+    "One panic holds a value that is one bit away from a valid one (bit %@). That can be a memory fault (RAM, its supply or the memory controller), but a single one can also be a software bug." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir panikte geçerli bir değerden tek biti farklı bir değer var (bit %@). Bu bir bellek arızası olabilir (RAM, beslemesi ya da bellek denetleyicisi), ama tek bir tanesi yazılım hatası da olabilir."
           }
         }
       }
@@ -8106,6 +8146,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "4 sn kaydet"
+          }
+        }
+      }
+    },
+    "Recorded by the T2 chip" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "T2 çipinin kaydı"
           }
         }
       }
@@ -9484,6 +9534,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sistem toplamı"
+          }
+        }
+      }
+    },
+    "T2 chip" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "T2 çipi"
           }
         }
       }
@@ -12158,6 +12218,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ölçülen %@"
+          }
+        }
+      }
+    },
+    "memory fault suspected" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bellek arızası şüphesi"
           }
         }
       }

@@ -84,12 +84,23 @@ struct CrashHistoryView: View {
             if panics.isEmpty {
                 FindingRow(text: String(localized: "No kernel panic reports found."), problem: false)
             } else {
+                if let finding = CrashText.memoryFinding(panics) {
+                    FindingRow(text: finding.text, problem: finding.problem)
+                }
                 ForEach(panics) { panic in
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(alignment: .firstTextBaseline) {
                             Text(panic.date.formatted(date: .abbreviated, time: .shortened)).monospacedDigit()
                             if let area = panic.area {
                                 Text(verbatim: CrashText.area(area))
+                                    .font(.caption.weight(.medium))
+                                    .padding(.horizontal, 5)
+                                    .padding(.vertical, 1)
+                                    .foregroundStyle(TemperatureColor.hot)
+                                    .background(TemperatureColor.hot.opacity(0.15), in: RoundedRectangle(cornerRadius: 3))
+                            }
+                            if let tag = CrashText.flippedBitsTag(panic) {
+                                Text(verbatim: tag)
                                     .font(.caption.weight(.medium))
                                     .padding(.horizontal, 5)
                                     .padding(.vertical, 1)
@@ -109,6 +120,9 @@ struct CrashHistoryView: View {
                             .textSelection(.enabled)
                         if let process = panic.panickedProcess {
                             Text(verbatim: process).font(.caption).foregroundStyle(.secondary)
+                        }
+                        if panic.recordedByT2 {
+                            Text("Recorded by the T2 chip").font(.caption).foregroundStyle(.secondary)
                         }
                         if expanded == panic.id {
                             Text(verbatim: panic.panicString)

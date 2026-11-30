@@ -341,8 +341,12 @@ private final class ReportWriter {
     private func crashSection() {
         group(L("Panics and shutdowns"))
         row(L("Kernel panics"), data.panics.isEmpty ? L("none") : Format.number(Double(data.panics.count)))
+        if let finding = CrashText.memoryFinding(data.panics) {
+            text((finding.problem ? "⚠ " : "") + finding.text)
+        }
         for panic in data.panics.prefix(3) {
-            text("• " + Format.dateTime(panic.date) + " — " + (panic.area.map(CrashText.area) ?? "") + " "
+            let labels = [panic.area.map(CrashText.area), CrashText.flippedBitsTag(panic)].compactMap { $0 }.joined(separator: ", ")
+            text("• " + Format.dateTime(panic.date) + " — " + labels + " "
                  + String(panic.summary.prefix(90)), singleLine: true)
         }
         if let shutdowns = data.shutdowns {

@@ -115,8 +115,10 @@ public enum DeviceText {
         }
         if let panics {
             let recent = panics.filter { $0.date > Date().addingTimeInterval(-30 * 86_400) }
+            let memory = CrashText.memoryFinding(recent).flatMap { $0.problem ? L("memory fault suspected") : nil }
             rows.append((L("Kernel panics (30 days)"),
-                         recent.isEmpty ? L("none") : Format.number(Double(recent.count)), !recent.isEmpty))
+                         recent.isEmpty ? L("none") : ([Format.number(Double(recent.count))] + [memory].compactMap { $0 }).joined(separator: " · "),
+                         !recent.isEmpty))
         }
         if let thermal {
             rows.append((L("Overheating (%lld days)", thermal.days), ThermalHistoryText.summary(thermal), thermal.needsAttention))

@@ -456,12 +456,16 @@ final class LegacyCrashHistory {
         blocks.append(.section(L("Kernel panics")))
         if panics.isEmpty {
             blocks.append(.status(L("No kernel panic reports found."), .good))
+        } else if let finding = CrashText.memoryFinding(panics) {
+            blocks.append(.status(finding.text, finding.problem ? .bad : .neutral))
         }
         for panic in panics {
-            var inner: [Block] = [.headline(Format.dateTime(panic.date) + (panic.area.map { "  ·  " + CrashText.area($0) } ?? ""),
-                                            panic.area == nil ? nil : .bad),
+            let labels = [panic.area.map(CrashText.area), CrashText.flippedBitsTag(panic)].compactMap { $0 }
+            var inner: [Block] = [.headline(([Format.dateTime(panic.date)] + labels).joined(separator: "  ·  "),
+                                            labels.isEmpty ? nil : .bad),
                                   .mono(panic.summary)]
             if let process = panic.panickedProcess { inner.append(.caption(process)) }
+            if panic.recordedByT2 { inner.append(.caption(L("Recorded by the T2 chip"))) }
             let isExpanded = expanded == panic.id
             if isExpanded { inner.append(.mono(panic.panicString)) }
             var actions = [DocAction(title: isExpanded ? L("Less") : L("Full text"), link: true) { [unowned self] in
