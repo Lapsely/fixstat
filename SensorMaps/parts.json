@@ -16,7 +16,7 @@
       "gauges": ["bq20z451"],
       "cellCount": 3,
       "cellVendors": ["ATL"],
-      "samples": 2
+      "samples": 3
     },
     "Mac14,9": {
       "designCapacity": [6075],
@@ -73,6 +73,14 @@
       "cellCount": 3,
       "cellVendors": ["ATL"],
       "samples": 5
+    },
+    "MacBookAir6,2": {
+      "designCapacity": [7150],
+      "chemistryIDs": [],
+      "gauges": ["bq20z451"],
+      "cellCount": 2,
+      "cellVendors": ["LGC"],
+      "samples": 1
     },
     "MacBookAir7,2": {
       "designCapacity": [7150],

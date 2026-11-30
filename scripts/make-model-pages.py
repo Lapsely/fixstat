@@ -20,6 +20,7 @@ OUT = os.path.join(ROOT, "docs", "models")
 # Models with parts data but no row in the README table (no sensor map yet).
 EXTRA_NAMES = {
     "Mac17,3": ("MacBook Air (13-inch, M5)", "Apple M5", None),
+    "MacBookAir6,2": ("MacBook Air (13-inch, Mid 2013 / Early 2014)", "Intel Core (Haswell)", None),
     "MacBookAir7,2": ("MacBook Air (13-inch, Early 2015 / 2017)", "Intel Core (Broadwell)", None),
     "MacBookAir8,2": ("MacBook Air (Retina, 13-inch, 2019)", "Intel Core (Amber Lake)", None),
     "MacBookAir9,1": ("MacBook Air (Retina, 13-inch, 2020)", "Intel Core (Ice Lake)", None),
