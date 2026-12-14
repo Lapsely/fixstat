@@ -328,9 +328,30 @@ import FixStatCore
         #expect(findings.first?.contains("1 / 100") == true)
         #expect(SSDText.attributeName(193, hardDisk: true) == "Head load / unload cycles")
         #expect(SSDText.healthGood(hardDisk: true) == "Disk health is good.")
+        // Headline: the lowest of the drive's own values (193 at 1, power-on hours at 49).
+        #expect(h.hardDiskRating?.value == 1)
+        #expect(h.hardDiskRating?.attribute == 193)
+        #expect(SSDText.hardDiskSummary(h) == "Health 1 / 100 (the drive's own value: head load / unload cycles)")
         // A spin-up retry is a finding too.
         h.attributes.append(a(10, 100, 3))
         h.attributes.removeAll { $0.id == 10 && $0.raw == 0 }
         #expect(SSDText.ataFindings(h).count == 2)
+    }
+
+    /// Values that start at 200 count as 100 % there (a current or worst value above 100 shows it;
+    /// Western Digital's 193 always starts at 200).
+    @Test func hardDiskRatingScale() {
+        func a(_ id: Int, _ current: Int, _ worst: Int) -> ATASMARTAttribute {
+            ATASMARTAttribute(id: id, current: current, worst: worst, threshold: 0, raw: 0)
+        }
+        var h = ATAHealth(attributes: [a(193, 150, 150), a(9, 90, 90)], thresholdExceeded: false, model: "WDC WD5000LPVX") // privacy:allow (model number)
+        h.rotational = true
+        #expect(h.hardDiskRating?.value == 75)
+        #expect(h.hardDiskRating?.attribute == 193)
+        var other = ATAHealth(attributes: [a(5, 200, 200), a(9, 97, 97)], thresholdExceeded: false, model: "ST500LM012") // privacy:allow (model number)
+        other.rotational = true
+        #expect(other.hardDiskRating?.value == 97)
+        other.rotational = false
+        #expect(other.hardDiskRating == nil)
     }
 }

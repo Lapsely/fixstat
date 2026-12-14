@@ -152,9 +152,35 @@ public struct ATAHealth: Codable, Sendable, Equatable {
     // the drive's own normalized value of 193 counts down from 100 as they are used (a Toshiba
     // MK5065GSXF at 1,245,120 cycles read 1). // privacy:allow (model number)
     public var loadCycles: Double? { counter(193) }
-    /// The drive's own value for its head parking wear (normalized 193; 100 = new).
-    public var loadCycleRating: Int? { attribute(193).map(\.current) }
+    /// The drive's own value for its head parking wear, out of 100 (normalized 193).
+    public var loadCycleRating: Int? { attribute(193).map(rating) }
     public var startStops: Double? { counter(4) }
+
+    /// Attributes a hard disk counts down from new as it ages or gets damaged (normalized values):
+    /// head load / unload cycles, power-on hours, loaded hours, head flying hours, start / stop
+    /// count, reallocated sectors, reallocation events.
+    static let hardDiskRatingIDs = [193, 9, 222, 240, 4, 5, 196]
+
+    /// The lowest of a hard disk's own values, out of 100, and the attribute it comes from: what the
+    /// drive itself says is used up most. Not a vendor life percentage (hard disks have none), but no
+    /// guess either. Nil for SSDs.
+    public var hardDiskRating: (value: Int, attribute: Int)? {
+        guard isHardDisk else { return nil }
+        var lowest: (value: Int, attribute: Int)?
+        for id in Self.hardDiskRatingIDs {
+            guard let a = attribute(id), a.current > 0 else { continue }
+            let value = rating(a)
+            if lowest == nil || value < lowest!.value { lowest = (value, id) }
+        }
+        return lowest
+    }
+
+    /// A normalized value out of 100. Most attributes start at 100; some at 200 (a current or worst
+    /// value above 100 shows it, and Western Digital's 193 always does).
+    func rating(_ a: ATASMARTAttribute) -> Int {
+        let base = a.current > 100 || a.worst > 100 || (a.id == 193 && model?.hasPrefix("WDC") == true) ? 200 : 100
+        return min(100, max(0, Int((Double(a.current) * 100 / Double(base)).rounded())))
+    }
     public var spinRetries: Double? { counter(10) }
     /// G-sense: shocks the drive registered (it parks the heads when it falls or is knocked).
     public var shockEvents: Double? { counter(191) }

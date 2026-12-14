@@ -4552,6 +4552,16 @@
         }
       }
     },
+    "Health %1$lld / 100 (the drive's own value: %2$@)" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlık %1$lld / 100 (diskin kendi değeri: %2$@)"
+          }
+        }
+      }
+    },
     "Health %@" : {
       "localizations" : {
         "tr" : {
@@ -4590,6 +4600,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sağlık %1$@ (SMART özniteliği %2$lld, üretici tahmini)"
+          }
+        }
+      }
+    },
+    "Health %lld / 100" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlık %lld / 100"
           }
         }
       }

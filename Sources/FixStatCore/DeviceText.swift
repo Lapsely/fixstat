@@ -110,8 +110,9 @@ public enum DeviceText {
             let findings = ssd.health.map(SSDText.healthFindings) ?? ssd.ata.map(SSDText.ataFindings) ?? []
             let summary = ssd.healthPercent.map { L("Health %@", Format.percent(Double($0))) }
             let hardDisk = ssd.health == nil && ssd.ata?.isHardDisk == true
+            let rating = hardDisk ? ssd.ata?.hardDiskRating.map { L("Health %lld / 100", $0.value) } : nil
             rows.append((hardDisk ? L("Hard disk") : L("SSD"), findings.isEmpty
-                         ? ([SSDText.healthGood(hardDisk: hardDisk)] + [summary].compactMap { $0 }).joined(separator: " ")
+                         ? ([SSDText.healthGood(hardDisk: hardDisk)] + [summary ?? rating].compactMap { $0 }).joined(separator: " ")
                          : findings.joined(separator: " "), !findings.isEmpty))
         }
         if let panics {

@@ -383,6 +383,8 @@ TR = {
     "Load-in time": "Yükleme süresi",
     "Head flying hours": "Kafa uçuş saati",
     "Free fall protection": "Serbest düşme koruması",
+    "Health %1$lld / 100 (the drive's own value: %2$@)": "Sağlık %1$lld / 100 (diskin kendi değeri: %2$@)",
+    "Health %lld / 100": "Sağlık %lld / 100",
     "How often the heads parked off the platters, which laptop drives do after a few seconds without work. They are rated for about 300,000 – 600,000 cycles; the drive's own value counts down from 100 as they are used up.":
         "Kafaların plakaların dışına park etme sayısı; dizüstü diskleri birkaç saniye iş olmayınca bunu yapar. Yaklaşık 300.000 – 600.000 döngü için yapılırlar; diskin kendi değeri bunlar tükendikçe 100'den aşağı sayar.",
     "Knocks and falls the drive's shock sensor registered (it parks the heads to protect the platters). A few are normal in a notebook; a high count tells about a rough life.":

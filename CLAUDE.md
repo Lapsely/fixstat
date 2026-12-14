@@ -329,6 +329,8 @@ individual cores. Never name them per core ("P-core 1"). Use ids like
   head load / unload cycles (193) with the drive's own normalized rating (≤ 10 of 100 = mechanical wear finding: a
   Toshiba MK5065GSXF at 1,245,120 cycles read 1), start / stop (4), spin-up retries (10, any = finding), shock sensor  <!-- privacy:allow (model number) -->
   (191), 192 named "emergency head retracts", hard disk names for 2 – 10 / 220 – 254, "Disk health is good.".
+  Headline `ATAHealth.hardDiskRating`: the lowest of the drive's own normalized values of 193 / 9 / 222 / 240 / 4 /
+  5 / 196 out of 100 (200-based when current or worst is above 100, and WD's 193), with the attribute named.
   From 2026-11 bench drives cross-checked with DriveDx (the owner wants the vendor's
   own value, not DriveDx's: SD0128F differs on purpose);
   every internal ATA drive is read (`ATADrive`, e.g. a Fusion Drive's hard disk). External drives

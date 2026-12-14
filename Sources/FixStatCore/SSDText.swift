@@ -106,7 +106,21 @@ public enum SSDText {
         return String(full.dropFirst(short.count)).trimmingCharacters(in: CharacterSet(charactersIn: " ·"))
     }
 
+    /// "Health 1 / 100 (the drive's own value: head load / unload cycles)" for a hard disk.
+    public static func hardDiskSummary(_ h: ATAHealth) -> String? {
+        guard let rating = h.hardDiskRating else { return nil }
+        return L("Health %1$lld / 100 (the drive's own value: %2$@)", rating.value,
+                 lowercasedFirst(attributeName(rating.attribute, hardDisk: true)))
+    }
+
+    /// "Head load / unload cycles" → "head load / unload cycles", in the user's language.
+    static func lowercasedFirst(_ text: String) -> String {
+        guard let first = text.first else { return text }
+        return String(first).lowercased(with: Locale(identifier: Locale.preferredLanguages.first ?? "en")) + text.dropFirst()
+    }
+
     public static func healthSummary(_ info: SSDInfo) -> String? {
+        if let h = info.ata, h.isHardDisk { return hardDiskSummary(h) }
         guard let percent = info.healthPercent else { return info.ata == nil ? nil : lifeUnknown }
         if let health = info.health {
             return L("Health %@ (%@ of the rated endurance used)", Format.percent(Double(percent)),
@@ -388,7 +402,8 @@ public enum SSDText {
         let findings = (drive.health.map(ataFindings) ?? []) + [drive.io.flatMap(ioFinding)].compactMap { $0 }
         let state = drive.health == nil ? L("SMART not readable")
             : findings.isEmpty ? L("SMART: no problems") : findings.joined(separator: " ")
-        return [kind, drive.capacity.map { Format.bytes($0) }, state].compactMap { $0 }.joined(separator: " · ")
+        let rating = drive.health?.hardDiskRating.map { L("Health %lld / 100", $0.value) }
+        return [kind, drive.capacity.map { Format.bytes($0) }, rating, state].compactMap { $0 }.joined(separator: " · ")
     }
 
     // MARK: External drives
@@ -432,6 +447,7 @@ public enum SSDText {
     public static func externalHealthSummary(_ drive: ATADrive) -> String? {
         if let h = drive.nvmeHealth { return healthSummary(h) }
         guard let h = drive.health else { return nil }
+        if h.isHardDisk { return hardDiskSummary(h) }
         return healthSummary(h) ?? (drive.isSolidState ? lifeUnknown : nil)
     }
 
