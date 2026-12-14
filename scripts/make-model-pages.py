@@ -26,6 +26,7 @@ EXTRA_NAMES = {
     "MacBookAir9,1": ("MacBook Air (Retina, 13-inch, 2020)", "Intel Core (Ice Lake)", None),
     "MacBookPro13,2": ("MacBook Pro (13-inch, 2016, four Thunderbolt 3 ports)", "Intel Core (Skylake)", None),
     "MacBookPro14,1": ("MacBook Pro (13-inch, 2017, two Thunderbolt 3 ports)", "Intel Core (Kaby Lake)", None),
+    "MacBookPro14,2": ("MacBook Pro (13-inch, 2017, four Thunderbolt 3 ports)", "Intel Core (Kaby Lake)", None),
 }
 
 GROUPS = [("cpu", "CPU"), ("gpu", "GPU"), ("ssd", "SSD"), ("battery", "Battery"),

@@ -122,6 +122,14 @@
       "cellVendors": ["ATL"],
       "samples": 1
     },
+    "MacBookPro14,2": {
+      "designCapacity": [4315],
+      "chemistryIDs": [14626],
+      "gauges": ["bq20z451"],
+      "cellCount": 3,
+      "cellVendors": ["ATL"],
+      "samples": 1
+    },
     "MacBookPro15,1": {
       "designCapacity": [7336],
       "chemistryIDs": [5940],
@@ -207,7 +215,7 @@
       "watts": 60,
       "profiles": [[5000, 3000], [9000, 3000], [15000, 3000], [20000, 3000]],
       "firmware": ["01050029"],
-      "samples": 4
+      "samples": 5
     }
   ]
 }

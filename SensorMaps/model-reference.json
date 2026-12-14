@@ -1927,6 +1927,65 @@
       },
       "macs" : 1
     },
+    "MacBookPro14,2" : {
+      "coolingDegreesPerWatt" : {
+        "high" : 2.09,
+        "low" : 2.09,
+        "median" : 2.09,
+        "n" : 1
+      },
+      "cpuLoadW" : {
+        "high" : 15.4,
+        "low" : 15.4,
+        "median" : 15.4,
+        "n" : 1
+      },
+      "dieAboveHeatsinkPerWatt" : {
+        "high" : 0.59,
+        "low" : 0.59,
+        "median" : 0.59,
+        "n" : 1
+      },
+      "idleRailAmps" : {
+
+      },
+      "idleTemperature" : {
+
+      },
+      "loadTemperature" : {
+        "battery" : {
+          "high" : 34.3,
+          "low" : 34.3,
+          "median" : 34.3,
+          "n" : 1
+        },
+        "chassis" : {
+          "high" : 37.6,
+          "low" : 37.6,
+          "median" : 37.6,
+          "n" : 1
+        },
+        "cpu" : {
+          "high" : 74.3,
+          "low" : 74.3,
+          "median" : 74.3,
+          "n" : 1
+        },
+        "gpu" : {
+          "high" : 64.4,
+          "low" : 64.4,
+          "median" : 64.4,
+          "n" : 1
+        },
+        "other" : {
+          "high" : 58.4,
+          "low" : 58.4,
+          "median" : 58.4,
+          "n" : 1
+        }
+      },
+      "macs" : 1
+    },
     "MacBookPro15,1" : {
       "idleDisplayOffW" : {
         "high" : 7.5,
