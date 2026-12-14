@@ -68,7 +68,7 @@ struct SSDView: View {
                                    rows: SSDText.healthRows(health), attributes: nil)
                     } else if let ata = info.ata {
                         HealthCard(summary: SSDText.healthSummary(info), findings: SSDText.ataFindings(ata),
-                                   rows: SSDText.ataRows(ata), attributes: SSDText.ataTable(ata))
+                                   rows: SSDText.ataRows(ata), attributes: SSDText.ataTable(ata), hardDisk: ata.isHardDisk)
                     } else {
                         Card {
                             CardHeader("Health (SMART)", systemImage: "heart.text.square")
@@ -309,6 +309,7 @@ private struct HealthCard: View {
     let rows: [(String, String)]
     /// ATA SMART attribute table (technician detail), nil for NVMe.
     let attributes: [[String]]?
+    var hardDisk = false
 
     var body: some View {
         Card {
@@ -321,7 +322,7 @@ private struct HealthCard: View {
                 }
             }
             if findings.isEmpty {
-                FindingRow(text: String(localized: "SSD health is good."), problem: false)
+                FindingRow(text: SSDText.healthGood(hardDisk: hardDisk), problem: false)
             } else {
                 ForEach(Array(findings.enumerated()), id: \.offset) { _, finding in
                     FindingRow(text: finding)
@@ -422,7 +423,7 @@ private struct ExternalDriveView: View {
                     }
                 }
                 if findings.isEmpty {
-                    FindingRow(text: String(localized: "SSD health is good."), problem: false)
+                    FindingRow(text: SSDText.healthGood(hardDisk: drive.health?.isHardDisk == true), problem: false)
                 }
             }
             ForEach(Array(findings.enumerated()), id: \.offset) { _, finding in

@@ -167,6 +167,13 @@ public enum SSDText {
     // MARK: ATA / SATA SMART
 
     public static let lifeLeftWarning = 20
+    /// The drive's own head parking rating (normalized 193) at or below this: mechanical wear.
+    public static let hardDiskWearWarning = 10
+
+    /// "SSD health is good." or, for a hard disk, "Disk health is good."
+    public static func healthGood(hardDisk: Bool) -> String {
+        hardDisk ? L("Disk health is good.") : L("SSD health is good.")
+    }
 
     public static func ataFindings(_ h: ATAHealth) -> [String] {
         var findings: [String] = []
@@ -193,6 +200,21 @@ public enum SSDText {
         }
         if let finding = unsafeShutdownFinding(h.unsafeShutdowns, of: h.powerCycles) { findings.append(finding) }
         if h.trimEnabled == false { findings.append(trimOff) }
+        if h.isHardDisk { findings += hardDiskFindings(h) }
+        return findings
+    }
+
+    /// Mechanical wear of a hard disk, from the drive's own values.
+    static func hardDiskFindings(_ h: ATAHealth) -> [String] {
+        var findings: [String] = []
+        if let rating = h.loadCycleRating, rating <= hardDiskWearWarning, let cycles = h.loadCycles {
+            findings.append(L("The heads have parked %1$@ times and the drive rates what is left at %2$lld / 100: mechanical wear. Back up the data and plan a replacement.",
+                              Format.number(cycles), rating))
+        }
+        if let count = h.spinRetries, count > 0 {
+            findings.append(L("%@ spin-up retries: the motor needed more than one try (motor, or the power from the Mac or the enclosure).",
+                              Format.number(count)))
+        }
         return findings
     }
 
@@ -204,7 +226,19 @@ public enum SSDText {
         if let life = h.lifeLeft { rows.append((L("Life left"), Format.percent(Double(life.percent)))) }
         add(L("Power-on hours"), h.powerOnHours)
         add(L("Power cycles"), h.powerCycles)
-        add(L("Unsafe shutdowns"), h.unsafeShutdowns)
+        if h.isHardDisk {
+            if let cycles = h.loadCycles {
+                rows.append((L("Head load / unload cycles"), h.loadCycleRating.map {
+                    L("%1$@ (drive's own rating %2$lld / 100)", Format.number(cycles), $0)
+                } ?? Format.number(cycles)))
+            }
+            add(L("Start / stop count"), h.startStops)
+            add(L("Spin-up retries"), h.spinRetries)
+            add(L("Shock sensor events"), h.shockEvents)
+            add(L("Emergency head retracts"), h.unsafeShutdowns)
+        } else {
+            add(L("Unsafe shutdowns"), h.unsafeShutdowns)
+        }
         add(L("Reallocated sectors"), h.reallocatedSectors)
         add(L("Pending sectors"), h.pendingSectors)
         add(L("Uncorrectable sectors"), h.uncorrectableSectors)
@@ -235,7 +269,8 @@ public enum SSDText {
     /// All attributes: id, name, current, worst, threshold, raw.
     public static func ataTable(_ h: ATAHealth) -> [[String]] {
         h.attributes.map { a in
-            [String(a.id), attributeName(a.id, appleSanDisk: h.isAppleSanDisk, unit: h.dataUnit, family: h.family),
+            [String(a.id), attributeName(a.id, appleSanDisk: h.isAppleSanDisk, unit: h.dataUnit, family: h.family,
+                                         hardDisk: h.isHardDisk),
              String(a.current), String(a.worst),
              a.threshold > 0 ? String(a.threshold) : "–", String(a.raw)]
         }
@@ -246,7 +281,29 @@ public enum SSDText {
     }
 
     public static func attributeName(_ id: Int, appleSanDisk: Bool = false, unit: ATAHealth.DataUnit = .lba,
-                                     family: ATAHealth.Family? = nil) -> String {
+                                     family: ATAHealth.Family? = nil, hardDisk: Bool = false) -> String {
+        if hardDisk {
+            // Hard disk attributes (SSDs use several of these ids for other things).
+            switch id {
+            case 2: return L("Throughput performance")
+            case 3: return L("Spin-up time")
+            case 4: return L("Start / stop count")
+            case 7: return L("Seek error rate")
+            case 8: return L("Seek time performance")
+            case 10: return L("Spin-up retries")
+            case 191: return L("Shock sensor events")
+            case 192: return L("Emergency head retracts")
+            case 193: return L("Head load / unload cycles")
+            case 220: return L("Disk shift")
+            case 222: return L("Loaded hours")
+            case 223: return L("Load / unload retries")
+            case 224: return L("Load friction")
+            case 226: return L("Load-in time")
+            case 240: return L("Head flying hours")
+            case 254: return L("Free fall protection")
+            default: break
+            }
+        }
         switch (family, id) {
         case (.appleAHCI?, 173): return L("Erase count (average, highest, lowest)")
         case (.westernDigital?, 165), (.phison?, 246): return L("Total erase count")

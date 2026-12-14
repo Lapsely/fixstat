@@ -23,6 +23,7 @@ public enum Glossary {
         case ssdEnduranceUsed, ssdSpare, ssdWritten, ssdEnduranceLeft, ssdPowerOnHours, ssdPowerCycles, ssdUnsafeShutdowns
         case ssdMediaErrors, ssdErrorLog, ssdReallocated, ssdPending, ssdUncorrectable, ssdCRC, ssdTrim, ssdEraseCycles
         case ssdLifeLeft, ssdRealCapacity, ssdStressTest, ssdFullTest
+        case hddLoadCycles, hddShocks, hddRetracts, hddSpinRetries
     }
 
     public static func explanation(_ term: Term) -> String {
@@ -139,6 +140,14 @@ public enum Glossary {
             return L("TRIM tells the SSD which blocks are free, so it can keep them ready. macOS turns it on by itself only for Apple's SSDs; without it a third-party SSD gets slower and wears faster (\"sudo trimforce enable\" turns it on).")
         case .ssdEraseCycles:
             return L("How often the NAND blocks have been erased, on average and lowest / highest. NAND survives a limited number of erase cycles (typically a few thousand for TLC); a large gap between lowest and highest means uneven wear.")
+        case .hddLoadCycles:
+            return L("How often the heads parked off the platters, which laptop drives do after a few seconds without work. They are rated for about 300,000 – 600,000 cycles; the drive's own value counts down from 100 as they are used up.")
+        case .hddShocks:
+            return L("Knocks and falls the drive's shock sensor registered (it parks the heads to protect the platters). A few are normal in a notebook; a high count tells about a rough life.")
+        case .hddRetracts:
+            return L("Times the heads had to be pulled back with the motor's leftover energy because the power went away while they were out: shutdowns without the drive being told, or an enclosure unplugged.")
+        case .hddSpinRetries:
+            return L("Times the platters did not reach their speed at the first try. Any count points at the motor or at the power the drive gets.")
         case .ssdLifeLeft:
             return L("The life left that the drive's maker reports in its own SMART attribute. FixStat shows it only for drive families whose wear counter it knows; for others it shows the evidence instead of a guess.")
         case .ssdRealCapacity:
@@ -179,6 +188,8 @@ public enum Glossary {
             (L("Reallocated sectors"), .ssdReallocated), (L("Pending sectors"), .ssdPending),
             (L("Uncorrectable sectors"), .ssdUncorrectable), (L("Interface CRC errors"), .ssdCRC),
             ("TRIM", .ssdTrim), (L("NAND erase cycles"), .ssdEraseCycles), (L("Life left"), .ssdLifeLeft),
+            (L("Head load / unload cycles"), .hddLoadCycles), (L("Shock sensor events"), .hddShocks),
+            (L("Emergency head retracts"), .hddRetracts), (L("Spin-up retries"), .hddSpinRetries),
         ]
         return terms.first { $0.0 == title }?.1
     }

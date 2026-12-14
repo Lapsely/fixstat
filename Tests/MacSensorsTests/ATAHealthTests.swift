@@ -306,4 +306,31 @@ import FixStatCore
         h.trimEnabled = nil
         #expect(!SSDText.ataFindings(h).contains(SSDText.trimOff))
     }
+
+    /// A Toshiba MK5065GSXF laptop hard disk in a USB enclosure (bench, 2026-12): 1.2 million head // privacy:allow (model number)
+    /// load / unload cycles, which the drive itself rates 1 / 100.
+    @Test func hardDiskMechanicalWear() {
+        func a(_ id: Int, _ current: Int, _ raw: UInt64) -> ATASMARTAttribute {
+            ATASMARTAttribute(id: id, current: current, worst: current, threshold: 0, raw: raw)
+        }
+        var h = ATAHealth(attributes: [a(4, 100, 2_186), a(5, 100, 0), a(9, 49, 20_654), a(10, 143, 0), a(12, 100, 897),
+                                       a(191, 100, 60), a(192, 100, 253), a(193, 1, 1_245_120), a(197, 100, 0)],
+                          thresholdExceeded: false, model: "TOSHIBA MK5065GSXF") // privacy:allow (model number)
+        // Read as an SSD it shows none of this.
+        #expect(!SSDText.ataRows(h).contains { $0.0 == "Head load / unload cycles" })
+        h.rotational = true
+        let rows = SSDText.ataRows(h)
+        #expect(rows.contains { $0.0 == "Head load / unload cycles" })
+        #expect(rows.contains { $0.0 == "Emergency head retracts" })
+        #expect(!rows.contains { $0.0 == "Unsafe shutdowns" })
+        let findings = SSDText.ataFindings(h)
+        #expect(findings.count == 1)
+        #expect(findings.first?.contains("1 / 100") == true)
+        #expect(SSDText.attributeName(193, hardDisk: true) == "Head load / unload cycles")
+        #expect(SSDText.healthGood(hardDisk: true) == "Disk health is good.")
+        // A spin-up retry is a finding too.
+        h.attributes.append(a(10, 100, 3))
+        h.attributes.removeAll { $0.id == 10 && $0.raw == 0 }
+        #expect(SSDText.ataFindings(h).count == 2)
+    }
 }

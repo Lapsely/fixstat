@@ -352,7 +352,7 @@ final class LegacySSD: LegacySnapshotStartable {
                                           rows: SSDText.healthRows(health), attributes: nil))
             } else if let ata = info.ata {
                 blocks.append(healthGroup(summary: SSDText.healthSummary(info), findings: SSDText.ataFindings(ata),
-                                          rows: SSDText.ataRows(ata), attributes: SSDText.ataTable(ata)))
+                                          rows: SSDText.ataRows(ata), attributes: SSDText.ataTable(ata), hardDisk: ata.isHardDisk))
             } else {
                 blocks.append(.secondary(L("SMART data is not available for this SSD.")))
                 if SSDText.needsFullDiskAccess(info) {
@@ -396,7 +396,7 @@ final class LegacySSD: LegacySnapshotStartable {
             if !technical.isEmpty { blocks.append(.caption(technical)) }
             if SSDText.externalHasSMART(drive) {
                 if let summary = SSDText.externalHealthSummary(drive) { blocks += summaryBlocks(summary) }
-                if findings.isEmpty { blocks.append(.status(L("SSD health is good."), .good)) }
+                if findings.isEmpty { blocks.append(.status(SSDText.healthGood(hardDisk: drive.health?.isHardDisk == true), .good)) }
             }
             blocks += findings.map { .status($0, .bad) }
             if let problem = SSDText.externalSMARTProblem(drive) {
@@ -448,10 +448,10 @@ final class LegacySSD: LegacySnapshotStartable {
 
 
     private func healthGroup(summary: String?, findings: [String], rows: [(String, String)],
-                             attributes: [[String]]?) -> Block {
+                             attributes: [[String]]?, hardDisk: Bool = false) -> Block {
         var blocks: [Block] = []
         if let summary { blocks += summaryBlocks(summary) }
-        blocks.append(findings.isEmpty ? .headline(L("SSD health is good."), .good) : .list(findings.map { .status($0, .bad) }))
+        blocks.append(findings.isEmpty ? .headline(SSDText.healthGood(hardDisk: hardDisk), .good) : .list(findings.map { .status($0, .bad) }))
         blocks.append(smartRows(rows))
         if let attributes { blocks += attributeBlocks(attributes) }
         return .group(L("Health (SMART)"), blocks)

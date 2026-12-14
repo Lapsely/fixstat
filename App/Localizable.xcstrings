@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%1$@ (drive's own rating %2$lld / 100)" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (diskin kendi değeri %2$lld / 100)"
+          }
+        }
+      }
+    },
     "%1$@ charges at %2$@, %3$@ at %4$@ with the same adapter: check this port's connector and its port controller." : {
       "localizations" : {
         "tr" : {
@@ -482,6 +492,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeniden atanmayı bekleyen %@ sektör: şu anda okunamayan bloklar."
+          }
+        }
+      }
+    },
+    "%@ spin-up retries: the motor needed more than one try (motor, or the power from the Mac or the enclosure)." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kez kalkış tekrarı: motor dönmeye başlamak için birden fazla deneme yaptı (motor ya da Mac'ten veya kutudan gelen güç)."
           }
         }
       }
@@ -3280,6 +3300,26 @@
         }
       }
     },
+    "Disk health is good." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disk sağlığı iyi."
+          }
+        }
+      }
+    },
+    "Disk shift" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disk kayması"
+          }
+        }
+      }
+    },
     "Display" : {
       "localizations" : {
         "tr" : {
@@ -3476,6 +3516,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geçen süre"
+          }
+        }
+      }
+    },
+    "Emergency head retracts" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acil kafa park etme"
           }
         }
       }
@@ -4132,6 +4182,16 @@
         }
       }
     },
+    "Free fall protection" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serbest düşme koruması"
+          }
+        }
+      }
+    },
     "Free space" : {
       "localizations" : {
         "tr" : {
@@ -4458,6 +4518,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Donanım kontrolü"
+          }
+        }
+      }
+    },
+    "Head flying hours" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kafa uçuş saati"
+          }
+        }
+      }
+    },
+    "Head load / unload cycles" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kafa park döngüsü"
           }
         }
       }
@@ -4954,6 +5034,16 @@
         }
       }
     },
+    "How often the heads parked off the platters, which laptop drives do after a few seconds without work. They are rated for about 300,000 – 600,000 cycles; the drive's own value counts down from 100 as they are used up." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kafaların plakaların dışına park etme sayısı; dizüstü diskleri birkaç saniye iş olmayınca bunu yapar. Yaklaşık 300.000 – 600.000 döngü için yapılırlar; diskin kendi değeri bunlar tükendikçe 100'den aşağı sayar."
+          }
+        }
+      }
+    },
     "How often the port controller saw an adapter plugged in and removed. Many removals without anyone unplugging point at a loose cable or a worn port." : {
       "localizations" : {
         "tr" : {
@@ -5190,6 +5280,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS'un kullandığı tuşlar (ör. fn'siz F3–F6) için Giriş İzleme izni gerekir."
+          }
+        }
+      }
+    },
+    "Knocks and falls the drive's shock sensor registered (it parks the heads to protect the platters). A few are normal in a notebook; a high count tells about a rough life." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diskin darbe sensörünün kaydettiği çarpma ve düşmeler (plakaları korumak için kafaları park eder). Dizüstünde birkaç tane normaldir; yüksek sayı sert kullanılmış bir hayatı anlatır."
           }
         }
       }
@@ -5520,6 +5620,26 @@
         }
       }
     },
+    "Load / unload retries" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Park etme tekrarları"
+          }
+        }
+      }
+    },
+    "Load friction" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yükleme sürtünmesi"
+          }
+        }
+      }
+    },
     "Load on CPU and GPU · %@ of %@" : {
       "localizations" : {
         "en" : {
@@ -5542,6 +5662,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yük durdu, fanlar yavaşlıyor · %@"
+          }
+        }
+      }
+    },
+    "Load-in time" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yükleme süresi"
+          }
+        }
+      }
+    },
+    "Loaded hours" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kafaların yüklü olduğu saat"
           }
         }
       }
@@ -8656,6 +8796,26 @@
         }
       }
     },
+    "Seek error rate" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arama hata oranı"
+          }
+        }
+      }
+    },
+    "Seek time performance" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arama süresi performansı"
+          }
+        }
+      }
+    },
     "Select All" : {
       "localizations" : {
         "tr" : {
@@ -8762,6 +8922,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kameranın yanındaki sensöre telefon feneri tutun."
+          }
+        }
+      }
+    },
+    "Shock sensor events" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darbe sensörü olayları"
           }
         }
       }
@@ -9212,6 +9382,26 @@
         }
       }
     },
+    "Spin-up retries" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalkış tekrarları"
+          }
+        }
+      }
+    },
+    "Spin-up time" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalkış süresi"
+          }
+        }
+      }
+    },
     "Spots on the picture: clean the lens and the glass in front of it." : {
       "localizations" : {
         "tr" : {
@@ -9268,6 +9458,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bekleme (standby)"
+          }
+        }
+      }
+    },
+    "Start / stop count" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlatma / durdurma sayısı"
           }
         }
       }
@@ -10234,6 +10434,16 @@
         }
       }
     },
+    "The heads have parked %1$@ times and the drive rates what is left at %2$lld / 100: mechanical wear. Back up the data and plan a replacement." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kafalar %1$@ kez park etmiş ve disk kalanı %2$lld / 100 olarak değerlendiriyor: mekanik aşınma. Verileri yedekleyin ve değişimi planlayın."
+          }
+        }
+      }
+    },
     "The image is black. Check that nothing covers the camera; otherwise suspect the camera or its cable." : {
       "localizations" : {
         "tr" : {
@@ -10650,6 +10860,16 @@
         }
       }
     },
+    "Throughput performance" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktarım performansı"
+          }
+        }
+      }
+    },
     "Time" : {
       "localizations" : {
         "tr" : {
@@ -10686,6 +10906,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Durma seviyesine kalan"
+          }
+        }
+      }
+    },
+    "Times the heads had to be pulled back with the motor's leftover energy because the power went away while they were out: shutdowns without the drive being told, or an enclosure unplugged." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kafalar dışarıdayken güç gittiği için motorun kalan enerjisiyle geri çekilmek zorunda kaldığı sayı: diske haber verilmeden kapanmalar ya da çekilen bir kutu."
+          }
+        }
+      }
+    },
+    "Times the platters did not reach their speed at the first try. Any count points at the motor or at the power the drive gets." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plakaların ilk denemede hızına ulaşamadığı sayı. Sıfırdan büyük her değer motoru ya da diskin aldığı gücü gösterir."
           }
         }
       }

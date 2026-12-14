@@ -319,7 +319,7 @@ private final class ReportWriter {
         } else if let a = ssd.ata {
             let findings = SSDText.ataFindings(a)
             row(L("Health (SMART)"), ([SSDText.healthSummary(ssd)].compactMap { $0 }
-                + [findings.isEmpty ? L("SSD health is good.") : findings.joined(separator: " ")]).joined(separator: " · "))
+                + [findings.isEmpty ? SSDText.healthGood(hardDisk: a.isHardDisk) : findings.joined(separator: " ")]).joined(separator: " · "))
             twoColumns(Array(SSDText.ataRows(a).prefix(8)))
         }
         if let io = ssd.io { row(L("Read / write errors"), SSDText.ioFinding(io) ?? SSDText.io(io)) }

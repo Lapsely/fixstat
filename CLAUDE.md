@@ -325,7 +325,11 @@ individual cores. Never name them per core ("P-core 1"). Use ids like
   same ids mean different things per vendor (WD 169 = bad blocks read "100 %", Phison 231 normalized
   read "3 %"), so an unknown SSD gets no percentage but "life not known for this model" and its
   evidence. Erase counts per family (WD 166 / 168 / 173, Phison 244 / 245, SMI 206 / 207 / 208,
-  Samsung 177 raw). From 2026-11 bench drives cross-checked with DriveDx (the owner wants the vendor's
+  Samsung 177 raw). Hard disks (`ATAHealth.rotational`, set by the reader from "Medium Type"): no life percentage;
+  head load / unload cycles (193) with the drive's own normalized rating (≤ 10 of 100 = mechanical wear finding: a
+  Toshiba MK5065GSXF at 1,245,120 cycles read 1), start / stop (4), spin-up retries (10, any = finding), shock sensor  <!-- privacy:allow (model number) -->
+  (191), 192 named "emergency head retracts", hard disk names for 2 – 10 / 220 – 254, "Disk health is good.".
+  From 2026-11 bench drives cross-checked with DriveDx (the owner wants the vendor's
   own value, not DriveDx's: SD0128F differs on purpose);
   every internal ATA drive is read (`ATADrive`, e.g. a Fusion Drive's hard disk). External drives
   (`ATADrive.readExternal`, `SSDInfo.externalDrives`; "External drives" in the SSD window, PDF / CSV):

@@ -361,6 +361,36 @@ TR = {
     "SSD": "SSD",
     "SSD health and test": "SSD sağlığı ve testi",
     "SSD health is good.": "SSD sağlığı iyi.",
+    "Disk health is good.": "Disk sağlığı iyi.",
+    "The heads have parked %1$@ times and the drive rates what is left at %2$lld / 100: mechanical wear. Back up the data and plan a replacement.":
+        "Kafalar %1$@ kez park etmiş ve disk kalanı %2$lld / 100 olarak değerlendiriyor: mekanik aşınma. Verileri yedekleyin ve değişimi planlayın.",
+    "%@ spin-up retries: the motor needed more than one try (motor, or the power from the Mac or the enclosure).":
+        "%@ kez kalkış tekrarı: motor dönmeye başlamak için birden fazla deneme yaptı (motor ya da Mac'ten veya kutudan gelen güç).",
+    "Head load / unload cycles": "Kafa park döngüsü",
+    "%1$@ (drive's own rating %2$lld / 100)": "%1$@ (diskin kendi değeri %2$lld / 100)",
+    "Start / stop count": "Başlatma / durdurma sayısı",
+    "Spin-up retries": "Kalkış tekrarları",
+    "Shock sensor events": "Darbe sensörü olayları",
+    "Emergency head retracts": "Acil kafa park etme",
+    "Throughput performance": "Aktarım performansı",
+    "Spin-up time": "Kalkış süresi",
+    "Seek error rate": "Arama hata oranı",
+    "Seek time performance": "Arama süresi performansı",
+    "Disk shift": "Disk kayması",
+    "Loaded hours": "Kafaların yüklü olduğu saat",
+    "Load / unload retries": "Park etme tekrarları",
+    "Load friction": "Yükleme sürtünmesi",
+    "Load-in time": "Yükleme süresi",
+    "Head flying hours": "Kafa uçuş saati",
+    "Free fall protection": "Serbest düşme koruması",
+    "How often the heads parked off the platters, which laptop drives do after a few seconds without work. They are rated for about 300,000 – 600,000 cycles; the drive's own value counts down from 100 as they are used up.":
+        "Kafaların plakaların dışına park etme sayısı; dizüstü diskleri birkaç saniye iş olmayınca bunu yapar. Yaklaşık 300.000 – 600.000 döngü için yapılırlar; diskin kendi değeri bunlar tükendikçe 100'den aşağı sayar.",
+    "Knocks and falls the drive's shock sensor registered (it parks the heads to protect the platters). A few are normal in a notebook; a high count tells about a rough life.":
+        "Diskin darbe sensörünün kaydettiği çarpma ve düşmeler (plakaları korumak için kafaları park eder). Dizüstünde birkaç tane normaldir; yüksek sayı sert kullanılmış bir hayatı anlatır.",
+    "Times the heads had to be pulled back with the motor's leftover energy because the power went away while they were out: shutdowns without the drive being told, or an enclosure unplugged.":
+        "Kafalar dışarıdayken güç gittiği için motorun kalan enerjisiyle geri çekilmek zorunda kaldığı sayı: diske haber verilmeden kapanmalar ya da çekilen bir kutu.",
+    "Times the platters did not reach their speed at the first try. Any count points at the motor or at the power the drive gets.":
+        "Plakaların ilk denemede hızına ulaşamadığı sayı. Sıfırdan büyük her değer motoru ya da diskin aldığı gücü gösterir.",
     "Size": "Boyut",
     "Slowest block read": "En yavaş blok okuma",
     "Slowest block write": "En yavaş blok yazma",

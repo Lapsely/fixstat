@@ -29,6 +29,10 @@ public struct ATAHealth: Codable, Sendable, Equatable {
     /// reader for internal solid state drives). macOS turns it on by itself only for Apple's SSDs: a
     /// third-party SATA SSD runs without it until `trimforce enable` (an iMac18,3 with a Kingston A400).
     public var trimEnabled: Bool?
+    /// A hard disk ("Medium Type" "Rotational"; set by the reader): its wear is mechanical, so
+    /// head parking, spin-up and shock attributes matter and there is no rated endurance.
+    public var rotational: Bool?
+    public var isHardDisk: Bool { rotational == true }
 
     /// Apple's SanDisk based AHCI SSDs ("APPLE SSD SD0128F" …): 174 / 175 count host reads /
     /// writes in MiB (DriveDx names 175 "Host Writes MiB"), 173 packs erase counts.
@@ -143,6 +147,17 @@ public struct ATAHealth: Codable, Sendable, Equatable {
     public var pendingSectors: Double? { counter(ID.pending) }
     public var uncorrectableSectors: Double? { counter(ID.uncorrectable) }
     public var crcErrors: Double? { counter(ID.crcErrors) }
+
+    // Hard disk mechanics. Laptop drives are rated for 300,000 – 600,000 head load / unload cycles;
+    // the drive's own normalized value of 193 counts down from 100 as they are used (a Toshiba
+    // MK5065GSXF at 1,245,120 cycles read 1). // privacy:allow (model number)
+    public var loadCycles: Double? { counter(193) }
+    /// The drive's own value for its head parking wear (normalized 193; 100 = new).
+    public var loadCycleRating: Int? { attribute(193).map(\.current) }
+    public var startStops: Double? { counter(4) }
+    public var spinRetries: Double? { counter(10) }
+    /// G-sense: shocks the drive registered (it parks the heads when it falls or is knocked).
+    public var shockEvents: Double? { counter(191) }
     /// 194, or 190 "Airflow temperature" (Samsung SATA SSDs report only that one).
     public var temperature: Double? {
         for id in [ID.temperature, ID.airflowTemperature] {
@@ -380,6 +395,8 @@ public struct ATADrive: Codable, Sendable, Equatable {
             if result == KERN_SUCCESS {
                 drive.health = ATAHealth.parse(data: data, thresholds: thresholds, exceeded: exceeded)
                 drive.health?.model = drive.model
+                let solidState = drive.isSolidState
+                drive.health?.rotational = !solidState
                 if !external, drive.isSolidState { drive.health?.trimEnabled = Self.unmapSupported(below: service) }
                 if drive.health == nil { drive.smartError = "empty attribute table" }
             } else {
