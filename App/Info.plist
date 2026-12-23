@@ -44,6 +44,8 @@
 	<string>The hardware check scans for nearby Bluetooth devices to test the Bluetooth radio.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>The hardware check shows the camera image so you can test the camera.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
 	<key>NSHumanReadableCopyright</key>
 	<string>MIT License</string>
 	<key>NSMicrophoneUsageDescription</key>
