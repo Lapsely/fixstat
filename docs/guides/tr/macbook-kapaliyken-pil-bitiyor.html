@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacBook kapalıyken veya uykudayken pil bitiyor: sebebi nasıl bulunur?</title>
+<meta name="description" content="MacBook kapağı kapalıyken, hatta tamamen kapalıyken gece boyu şarj mı kaybediyor? Tüketimi mA olarak ölçüp yazılım uyanmalarını zayıf pilden ve karttaki kaçaktan ayırmanın yolu.">
+<link rel="canonical" href="https://lapsely.github.io/fixstat/guides/tr/macbook-kapaliyken-pil-bitiyor.html">
+<link rel="alternate" hreflang="en" href="https://lapsely.github.io/fixstat/guides/macbook-battery-drains-when-off-or-asleep.html">
+<link rel="alternate" hreflang="tr" href="https://lapsely.github.io/fixstat/guides/tr/macbook-kapaliyken-pil-bitiyor.html">
+<link rel="alternate" hreflang="x-default" href="https://lapsely.github.io/fixstat/guides/macbook-battery-drains-when-off-or-asleep.html">
+<link rel="icon" href="../../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MacBook kapalıyken veya uykudayken pil bitiyor: sebebi nasıl bulunur?">
+<meta property="og:description" content="MacBook kapağı kapalıyken, hatta tamamen kapalıyken gece boyu şarj mı kaybediyor? Tüketimi mA olarak ölçüp yazılım uyanmalarını zayıf pilden ve karttaki kaçaktan ayırmanın yolu.">
+<meta property="og:url" content="https://lapsely.github.io/fixstat/guides/tr/macbook-kapaliyken-pil-bitiyor.html">
+<meta property="og:image" content="https://lapsely.github.io/fixstat/icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MacBook kapalıyken veya uykudayken pil bitiyor: sebebi nasıl bulunur?", "description": "MacBook kapağı kapalıyken, hatta tamamen kapalıyken gece boyu şarj mı kaybediyor? Tüketimi mA olarak ölçüp yazılım uyanmalarını zayıf pilden ve karttaki kaçaktan ayırmanın yolu.", "inLanguage": "tr", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": "https://lapsely.github.io/fixstat/guides/tr/macbook-kapaliyken-pil-bitiyor.html", "publisher": {"@type": "Organization", "name": "FixStat", "url": "https://lapsely.github.io/fixstat/"}}</script>
+<style>
+  :root { --bg: #fbfbfd; --surface: #ffffff; --text: #1d1d1f; --muted: #5f6368; --line: #e3e3e8;
+          --accent: #0a66d8; --code: #f2f2f5; --ok: #1f7a3a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --surface: #1b1c1f; --text: #f2f2f4; --muted: #a3a6ad; --line: #2c2e33;
+            --accent: #3d8bff; --code: #24262a; --ok: #4cc27a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 40px 0 16px; }
+  nav { font-size: 14px; color: var(--muted); }
+  nav a, a { color: var(--accent); }
+  h1 { font-size: 32px; line-height: 1.15; margin: 10px 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 32px 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 8px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 4px; font-size: 15px; }
+  .facts span { color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
+  .ok { color: var(--ok); }
+  .muted { color: var(--muted); }
+  .jump { font-size: 15px; margin: 6px 0 0; }
+  .count { color: var(--muted); font-weight: 500; font-size: 15px; margin-left: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .grid a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+            padding: 14px 16px; text-decoration: none; color: var(--text); }
+  .grid a strong { display: block; }
+  .grid a span { color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+
+  .article { max-width: 760px; }
+  .article p, .article li { font-size: 17px; }
+  .article li { margin: 6px 0; }
+  .article h2 { font-size: 24px; margin-top: 40px; }
+  .short { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; margin: 18px 0; }
+  pre { background: var(--code); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 14px; }
+  pre code { background: none; padding: 0; }
+  figure { margin: 20px 0; }
+  figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap article">
+<header><nav><a href="../../">FixStat</a> › <a href="./">Rehberler</a> · <a href="../../guides/macbook-battery-drains-when-off-or-asleep.html" hreflang="en" lang="en">English</a></nav>
+<h1>MacBook kapalıyken veya uykudayken pil bitiyor: sebebi nasıl bulunur?</h1>
+<p class="muted">Güncellendi: <time datetime="2026-12-23">2026-12-23</time></p></header>
+<div class="short"><p><strong>Kısaca</strong></p><p>Önce <strong>ne zaman</strong> tükettiğini bulun. Yalnızca uykudaysa çoğu zaman bir şey Mac'i uyandırıyordur ve ayarlarla düzelir. <strong>Tamamen kapalıyken</strong> de tüketiyorsa yazılım devre dışıdır: sorun pilde ya da karttadır.</p></div>
+
+<h2>1. Uyku, kapalı demek değildir</h2>
+<p>Kapağı kapatmak MacBook'u uyutur. Diğer durumu denemek için <strong>Apple menüsü › Sistemi Kapat</strong>'ı seçin. Her testi bütün bir
+gece, pilde ve hiçbir şey takılı değilken yapın: USB bellek, dongle ya da ekran adaptörü kendi başına güç çekebilir.</p>
+
+<h2>2. Ölçün</h2>
+<p>Öncesinde ve sonrasında yüzdeyi not edin. Yüzde kaba bir ölçüdür, kısa bir test pek bir şey söylemez. Yaklaşık 4.400 mAh'lik bir pilde
+8 saat için kabaca:</p>
+<div class="card"><table>
+<tr><th>Mac…</th><th>Olağan</th><th>Yükselmiş</th><th>Yüksek</th></tr>
+<tr><td>Uykuda</td><td>20 mA altı (%4'e kadar)</td><td>20 – 50 mA (%4 – 9)</td><td>50 mA üstü (%9'dan fazla)</td></tr>
+<tr><td>Kapalı</td><td>10 mA altı (%2'ye kadar)</td><td>10 – 30 mA (%2 – 5)</td><td>30 mA üstü (%5'ten fazla)</td></tr>
+</table></div>
+<p class="muted">Bunlar FixStat'in kaba seviyeleridir, Apple'ın değerleri değildir. Modeller farklılık gösterir.</p>
+<p>FixStat, öncesinde ve sonrasında şarjı pilin kendi ölçüm çipinden (gauge) mAh olarak okur; bu yüzdeden çok daha hassastır.
+<strong>Oturum açılışında başlat</strong> seçeneğini açın, Mac'i pilde en az üç saat uyutun ya da kapalı tutun, sonra
+<strong>Araçlar › Uyku ve uyanma › Drenaj dedektifi</strong> bölümüne bakın.</p>
+
+<h2>3. Yalnızca uykuda tüketiyorsa</h2>
+<p>Uyuyan bir Mac postaya, ağa ya da bildirimlere bakmak için ekranı kapalı hâlde kısa süre uyanır. macOS buna <em>dark wake</em> (karanlık
+uyanma) der. Gecede birkaç tanesi normaldir, saatte birkaç tanesi değildir. Görmek için:</p>
+<pre><code>pmset -g log | grep DarkWake | tail -20</code></pre>
+<p><code>due to</code> yazısından sonrası Mac'i neyin uyandırdığını gösterir. Sonra şunları teker teker deneyin:</p>
+<ul>
+<li><strong>Sistem Ayarları › Pil › Seçenekler</strong> bölümünde ağ erişimi için uyandırma ayarını kapatın ya da yalnızca güç
+adaptöründeyken çalışacak şekilde seçin.</li>
+<li>Intel Mac'lerde pildeyken <strong>Power Nap</strong>'i kapatın.</li>
+<li>Bir gece Bluetooth'u kapatın; bir fare ya da kulaklık Mac'i uyandırıyor olabilir.</li>
+<li>Mac hiç uyumuyorsa <code>pmset -g assertions</code> hangi uygulamanın engellediğini gösterir.</li>
+</ul>
+<p>Bazı rehberler <code>tcpkeepalive</code> ayarını da kapattırır. Bu, Mac uykudayken Bul özelliğini bozabilir; açık bırakmanızı öneririz.</p>
+<p>Karanlık uyanma neredeyse yoksa ve tüketim yine yüksekse, uykuda kapanması gereken bir devre enerjili kalıyordur. Bu bir donanım
+arızasıdır.</p>
+
+<h2>4. Kapalıyken de tüketiyorsa</h2>
+<p>macOS devrede olmayınca geriye iki şüpheli kalır:</p>
+<ul>
+<li><strong>Pilin kendisi.</strong> Yıpranmış bir hücre kendi kendine boşalabilir. Hep diğerlerinden düşük kalan tek bir hücre güçlü bir
+işarettir. FixStat hücre gerilimlerini gösterir; ölçüm çipi hücreleri ölçtüğünde Drenaj dedektifi her hücrenin kaybını da karşılaştırır.</li>
+<li><strong>Kart.</strong> Bazı güç hatları Mac kapalıyken de açık kalır. Orada kaçak yapan bir kondansatör ya da korozyon pili sessizce
+boşaltır.</li>
+</ul>
+<p>Tezgâhta ayırmak için: pili bir gece karttan ayırıp öncesinde ve sonrasında gerilimini karşılaştırın. Paket kendi başına boşalıyorsa
+sorun pakettedir. Koruyorsa, kapalıyken kartın çektiği akımı ölçün ve termal kamerayla ısınan noktayı arayın.</p>
+
+<h2>5. Çok beklemeyin</h2>
+<p>Haftalarca boş kalan bir pil kalıcı olarak zarar görebilir. Mac'i kaldıracaksanız yarı dolu bırakın. Trackpad kabardıysa ya da kasa
+düzgün kapanmıyorsa pil şişmiştir: Mac'i kullanmayı ve şarj etmeyi bırakın, pili değiştirtin.</p>
+
+<div class="short"><p>FixStat ücretsiz, açık kaynaklı bir Mac teşhis uygulamasıdır. Yalnızca okur: fan devrini ya da başka bir donanım ayarını değiştirmez, veri toplamaz.</p><p><a href="https://github.com/Lapsely/fixstat/releases/latest/download/FixStat.dmg">FixStat'i indir</a> · <a href="https://github.com/Lapsely/fixstat/blob/main/INSTALL.tr.md">Kurulum adımları</a></p></div>
+<h2>Diğer rehberler</h2>
+<div class="grid"><a href="macbook-fani-surekli-tam-devirde.html"><strong>MacBook fanı sürekli tam devirde: sebebi nasıl bulunur?</strong></a><a href="kernel-task-yuksek-islemci-kullanimi.html"><strong>Mac&#x27;te kernel_task neden bu kadar CPU kullanıyor?</strong></a><a href="macbook-pili-orijinal-mi.html"><strong>MacBook pili orijinal mi? Nasıl anlaşılır?</strong></a></div>
+</div>
+<footer>
+  <div class="wrap article">
+    <a href="../../">FixStat</a>
+    · <a href="../../guides/tr/">Rehberler</a>
+    · <a href="../../models/">Mac modelleri</a>
+    · <a href="https://github.com/Lapsely/fixstat">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

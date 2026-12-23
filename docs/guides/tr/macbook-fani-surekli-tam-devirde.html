@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacBook fanı sürekli tam devirde: sebebi nasıl bulunur?</title>
+<meta name="description" content="MacBook fanı Mac serinken bile hep yüksek mi çalışıyor? Yük ve tozu, okunmayan sıcaklık sensöründen, bozuk fandan ve fan devresi arızasından ayırmanın yolu.">
+<link rel="canonical" href="https://lapsely.github.io/fixstat/guides/tr/macbook-fani-surekli-tam-devirde.html">
+<link rel="alternate" hreflang="en" href="https://lapsely.github.io/fixstat/guides/macbook-fan-always-full-speed.html">
+<link rel="alternate" hreflang="tr" href="https://lapsely.github.io/fixstat/guides/tr/macbook-fani-surekli-tam-devirde.html">
+<link rel="alternate" hreflang="x-default" href="https://lapsely.github.io/fixstat/guides/macbook-fan-always-full-speed.html">
+<link rel="icon" href="../../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MacBook fanı sürekli tam devirde: sebebi nasıl bulunur?">
+<meta property="og:description" content="MacBook fanı Mac serinken bile hep yüksek mi çalışıyor? Yük ve tozu, okunmayan sıcaklık sensöründen, bozuk fandan ve fan devresi arızasından ayırmanın yolu.">
+<meta property="og:url" content="https://lapsely.github.io/fixstat/guides/tr/macbook-fani-surekli-tam-devirde.html">
+<meta property="og:image" content="https://lapsely.github.io/fixstat/icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MacBook fanı sürekli tam devirde: sebebi nasıl bulunur?", "description": "MacBook fanı Mac serinken bile hep yüksek mi çalışıyor? Yük ve tozu, okunmayan sıcaklık sensöründen, bozuk fandan ve fan devresi arızasından ayırmanın yolu.", "inLanguage": "tr", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": "https://lapsely.github.io/fixstat/guides/tr/macbook-fani-surekli-tam-devirde.html", "publisher": {"@type": "Organization", "name": "FixStat", "url": "https://lapsely.github.io/fixstat/"}}</script>
+<style>
+  :root { --bg: #fbfbfd; --surface: #ffffff; --text: #1d1d1f; --muted: #5f6368; --line: #e3e3e8;
+          --accent: #0a66d8; --code: #f2f2f5; --ok: #1f7a3a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --surface: #1b1c1f; --text: #f2f2f4; --muted: #a3a6ad; --line: #2c2e33;
+            --accent: #3d8bff; --code: #24262a; --ok: #4cc27a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 40px 0 16px; }
+  nav { font-size: 14px; color: var(--muted); }
+  nav a, a { color: var(--accent); }
+  h1 { font-size: 32px; line-height: 1.15; margin: 10px 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 32px 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 8px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 4px; font-size: 15px; }
+  .facts span { color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
+  .ok { color: var(--ok); }
+  .muted { color: var(--muted); }
+  .jump { font-size: 15px; margin: 6px 0 0; }
+  .count { color: var(--muted); font-weight: 500; font-size: 15px; margin-left: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .grid a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+            padding: 14px 16px; text-decoration: none; color: var(--text); }
+  .grid a strong { display: block; }
+  .grid a span { color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+
+  .article { max-width: 760px; }
+  .article p, .article li { font-size: 17px; }
+  .article li { margin: 6px 0; }
+  .article h2 { font-size: 24px; margin-top: 40px; }
+  .short { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; margin: 18px 0; }
+  pre { background: var(--code); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 14px; }
+  pre code { background: none; padding: 0; }
+  figure { margin: 20px 0; }
+  figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap article">
+<header><nav><a href="../../">FixStat</a> › <a href="./">Rehberler</a> · <a href="../../guides/macbook-fan-always-full-speed.html" hreflang="en" lang="en">English</a></nav>
+<h1>MacBook fanı sürekli tam devirde: sebebi nasıl bulunur?</h1>
+<p class="muted">Güncellendi: <time datetime="2026-12-23">2026-12-23</time></p></header>
+<div class="short"><p><strong>Kısaca</strong></p><p>Mac <strong>sıcaksa</strong> yük, toz ya da zayıf soğutma arayın. Mac <strong>serin</strong> olduğu hâlde fan bağırıyorsa olağan şüpheliler şunlardır: okunamayan bir sıcaklık sensörü, fanın kendisi ya da devresi, pil veya şarj arızası.</p></div>
+
+<h2>1. Mac gerçekten meşgul mü?</h2>
+<p><strong>Etkinlik Monitörü › CPU</strong> sekmesini açıp % CPU sütununa göre sıralayın. Video dışa aktarma, kontrolden çıkmış bir
+tarayıcı sekmesi ya da güncelleme sonrası Spotlight dizinlemesi fanı normal olarak hızlandırır. İşlemi kapatıp birkaç dakika bekleyin.</p>
+<p>En üstte <code>kernel_task</code> varsa <a href="kernel-task-yuksek-islemci-kullanimi.html">kernel_task rehberine</a> bakın: o çoğu zaman sebep değil, belirtidir.</p>
+
+<h2>2. Sıcak mı, serin mi?</h2>
+<p>Bu tek soru sorunu ikiye böler. Ağır bir iş çalışmıyorken CPU sıcaklığına ve fan devrine birlikte bakın.</p>
+<div class="card"><table>
+<tr><th>CPU sıcaklığı</th><th>Fan</th><th>Neyi gösterir</th></tr>
+<tr><td>Yüksek, yük var</td><td>Hızlı</td><td>Normal ya da soğutma zayıf: toz, kurumuş termal macun, kapanmış havalandırma</td></tr>
+<tr><td>Yüksek, yük yok</td><td>Hızlı</td><td>Soğutucu çipe iyi oturmuyor, soğutma tıkalı ya da arkada gizli bir işlem var</td></tr>
+<tr><td>Düşük (yaklaşık 65 °C altı)</td><td>Azamiye yakın</td><td>Eksik ya da bozuk sensör, pil veya adaptör arızası, fan devresi</td></tr>
+</table></div>
+
+<h2>3. SMC sıfırlama (yalnızca Intel)</h2>
+<p>Intel Mac'lerde SMC sıfırlamak kısa sürer ve takılı kalmış bir durumu temizleyebilir. Her Mac türünün tuş birleşimi Apple'ın
+<a href="https://support.apple.com/tr-tr/102605">SMC sıfırlama sayfasında</a> yazıyor. Apple Silicon Mac'lerde ayrı bir sıfırlama yoktur,
+yeniden başlatmak yeterlidir. Sıfırlamanın hemen ardından fan yine bağırıyorsa sorun büyük olasılıkla donanımdadır.</p>
+
+<h2>4. Apple Tanılama'yı çalıştırın</h2>
+<p>Güç kablosu dışında her şeyi çıkarın. Apple Silicon'da başlangıç seçenekleri gelene kadar güç düğmesini basılı tutun, sonra
+<strong>Command-D</strong>'ye basın. Intel'de açılırken <strong>D</strong> tuşunu basılı tutun. <code>PPF</code> ile başlayan kodlar fanla
+ilgilidir. Temiz bir sonuç, sensör ya da kart arızası olmadığını kanıtlamaz.</p>
+
+<h2>5. Fanı, Mac'in istediği devirle karşılaştırın</h2>
+<p>SMC her fana bir hedef devir verir. Gerçek devir bu hedefi birkaç yüz devir farkla izlemelidir. Karşılaştırma nereye
+bakacağınızı söyler:</p>
+<ul>
+<li><strong>Hedef yüksek, fan hızlı:</strong> fan söyleneni yapıyor. Bir şey SMC'ye tam devir istetiyor, sıradaki adım sensörler.</li>
+<li><strong>Hedef yüksek, fan yavaş ya da duruyor:</strong> fan aşınmış, tozlu ya da sıkışmış, veya konnektörü sorunlu.</li>
+<li><strong>Hedef düşük, fan tam devirde:</strong> SMC fanın kontrolünü kaybetmiş. Fanın kontrol (PWM) hattından, konnektöründen ya da
+karttaki sürücü devresinden şüphelenin.</li>
+</ul>
+<p>Son duruma gerçek bir örnek: sıvı teması olan 13 inç MacBook Pro M1'de SMC 0 devir isterken fan 7.500 devirde dönüyordu.</p>
+<p>FixStat'te <strong>Araçlar › Donanım kontrolü › Fanlar</strong> testi CPU ile GPU'yu 90 saniye yükler ve her fanın hedefini izleyip
+izlemediğine bakar.</p>
+
+<h2>6. Sıcaklık sensörlerini kontrol edin</h2>
+<p>Bir sensör okunamadığında SMC o parçanın ne kadar ısındığını bilemez ve işi sağlama alıp fanı hızlandırır. Tamir sonrasında sık
+görülür: tam oturmamış bir flex, hasarlı bir konnektör, kartta eksik bir sensör.</p>
+<p>FixStat'te <strong>Araçlar › Donanım kontrolü › Sıcaklık sensörleri</strong> tüm sensörleri, isterseniz yük altında da izler; açık devre,
+kısa devre, donmuş ya da eksik görünenleri listeler.</p>
+<figure><img src="../../screenshots/tr/sensor-check.png" alt="FixStat&#x27;in sıcaklık sensörü kontrolü, iki yapay arızayla gösteriliyor" width="1360" height="940" loading="lazy"><figcaption>FixStat&#x27;in sıcaklık sensörü kontrolü, iki yapay arızayla gösteriliyor</figcaption></figure>
+
+<h2>7. Pil ve adaptör</h2>
+<p>Arızalı ya da bağlı olmayan bir pil de Mac'i yavaşlatıp fanı hızlandırabilir. <strong>Sistem Ayarları › Pil</strong> bölümünden pilin
+durumuna bakın ve sağlam olduğunu bildiğiniz başka bir adaptör deneyin.</p>
+
+<h2>Ne zaman durmalı?</h2>
+<p>Mac sıvıyla temas ettiyse kapatın ve şarja takmayın: enerji varken korozyon ilerler. Serin bir Mac'te fanın tam devirde dönmesi tek
+başına tehlikeli değildir, ama arkasındaki eksik sensör gerçek bir aşırı ısınmayı gizleyebilir.</p>
+
+<div class="short"><p>FixStat ücretsiz, açık kaynaklı bir Mac teşhis uygulamasıdır. Yalnızca okur: fan devrini ya da başka bir donanım ayarını değiştirmez, veri toplamaz.</p><p><a href="https://github.com/Lapsely/fixstat/releases/latest/download/FixStat.dmg">FixStat'i indir</a> · <a href="https://github.com/Lapsely/fixstat/blob/main/INSTALL.tr.md">Kurulum adımları</a></p></div>
+<h2>Diğer rehberler</h2>
+<div class="grid"><a href="kernel-task-yuksek-islemci-kullanimi.html"><strong>Mac&#x27;te kernel_task neden bu kadar CPU kullanıyor?</strong></a><a href="macbook-kapaliyken-pil-bitiyor.html"><strong>MacBook kapalıyken veya uykudayken pil bitiyor: sebebi nasıl bulunur?</strong></a><a href="macbook-pili-orijinal-mi.html"><strong>MacBook pili orijinal mi? Nasıl anlaşılır?</strong></a></div>
+</div>
+<footer>
+  <div class="wrap article">
+    <a href="../../">FixStat</a>
+    · <a href="../../guides/tr/">Rehberler</a>
+    · <a href="../../models/">Mac modelleri</a>
+    · <a href="https://github.com/Lapsely/fixstat">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

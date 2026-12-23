@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kernel_task using a lot of CPU on a Mac: what it means</title>
+<meta name="description" content="kernel_task at hundreds of percent and the Mac crawls? Why macOS does this, and how to tell real heat from a missing temperature sensor, a battery or an adapter fault.">
+<link rel="canonical" href="https://lapsely.github.io/fixstat/guides/kernel-task-high-cpu-mac.html">
+<link rel="alternate" hreflang="en" href="https://lapsely.github.io/fixstat/guides/kernel-task-high-cpu-mac.html">
+<link rel="alternate" hreflang="tr" href="https://lapsely.github.io/fixstat/guides/tr/kernel-task-yuksek-islemci-kullanimi.html">
+<link rel="alternate" hreflang="x-default" href="https://lapsely.github.io/fixstat/guides/kernel-task-high-cpu-mac.html">
+<link rel="icon" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="kernel_task using a lot of CPU on a Mac: what it means">
+<meta property="og:description" content="kernel_task at hundreds of percent and the Mac crawls? Why macOS does this, and how to tell real heat from a missing temperature sensor, a battery or an adapter fault.">
+<meta property="og:url" content="https://lapsely.github.io/fixstat/guides/kernel-task-high-cpu-mac.html">
+<meta property="og:image" content="https://lapsely.github.io/fixstat/icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "kernel_task using a lot of CPU on a Mac: what it means", "description": "kernel_task at hundreds of percent and the Mac crawls? Why macOS does this, and how to tell real heat from a missing temperature sensor, a battery or an adapter fault.", "inLanguage": "en", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": "https://lapsely.github.io/fixstat/guides/kernel-task-high-cpu-mac.html", "publisher": {"@type": "Organization", "name": "FixStat", "url": "https://lapsely.github.io/fixstat/"}}</script>
+<style>
+  :root { --bg: #fbfbfd; --surface: #ffffff; --text: #1d1d1f; --muted: #5f6368; --line: #e3e3e8;
+          --accent: #0a66d8; --code: #f2f2f5; --ok: #1f7a3a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --surface: #1b1c1f; --text: #f2f2f4; --muted: #a3a6ad; --line: #2c2e33;
+            --accent: #3d8bff; --code: #24262a; --ok: #4cc27a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 40px 0 16px; }
+  nav { font-size: 14px; color: var(--muted); }
+  nav a, a { color: var(--accent); }
+  h1 { font-size: 32px; line-height: 1.15; margin: 10px 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 32px 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 8px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 4px; font-size: 15px; }
+  .facts span { color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
+  .ok { color: var(--ok); }
+  .muted { color: var(--muted); }
+  .jump { font-size: 15px; margin: 6px 0 0; }
+  .count { color: var(--muted); font-weight: 500; font-size: 15px; margin-left: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .grid a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+            padding: 14px 16px; text-decoration: none; color: var(--text); }
+  .grid a strong { display: block; }
+  .grid a span { color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+
+  .article { max-width: 760px; }
+  .article p, .article li { font-size: 17px; }
+  .article li { margin: 6px 0; }
+  .article h2 { font-size: 24px; margin-top: 40px; }
+  .short { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; margin: 18px 0; }
+  pre { background: var(--code); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 14px; }
+  pre code { background: none; padding: 0; }
+  figure { margin: 20px 0; }
+  figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap article">
+<header><nav><a href="../">FixStat</a> › <a href="./">Guides</a> · <a href="../guides/tr/kernel-task-yuksek-islemci-kullanimi.html" hreflang="tr" lang="tr">Türkçe</a></nav>
+<h1>kernel_task using a lot of CPU on a Mac: what it means</h1>
+<p class="muted">Updated: <time datetime="2026-12-23">2026-12-23</time></p></header>
+<div class="short"><p><strong>In short</strong></p><p><code>kernel_task</code> is part of macOS, and you cannot quit it. When it takes a lot of CPU, macOS is usually <strong>holding the processor back on purpose</strong>. On a hot Mac, cool it down. On a cool Mac, look for a missing sensor or a power fault.</p></div>
+
+<h2>What kernel_task is doing</h2>
+<p>Apple <a href="https://support.apple.com/en-us/102172">explains it this way</a>: one job of <code>kernel_task</code> is to manage the
+CPU temperature by making the CPU less available to other processes. It reacts to the problem, it does not cause it. A few percent all
+the time is normal.</p>
+
+<h2>1. First, the hot case</h2>
+<ul>
+<li>In <strong>Activity Monitor › CPU</strong>, look for the process <em>below</em> kernel_task that is using the CPU, and quit it.</li>
+<li>Put the Mac on a hard surface, out of the sun, and give it ten minutes.</li>
+<li>On Intel MacBook Pros with USB-C on both sides, try charging on the <strong>other side</strong>. Many owners report that charging on
+the left, with other devices plugged in there, is enough to trigger it.</li>
+<li>If the fan is running, check that air comes out. Dust and dried thermal paste are common on older Macs.</li>
+</ul>
+
+<h2>2. Is macOS limiting the CPU?</h2>
+<p>On an Intel Mac, run this in Terminal:</p>
+<pre><code>pmset -g therm</code></pre>
+<p><code>CPU_Speed_Limit = 100</code> means no limit. A lower number means macOS is running the CPU slower. On Apple silicon the command
+normally shows only notes that no warning was recorded; that is fine.</p>
+
+<h2>3. The cool case is the interesting one</h2>
+<p>If the CPU is cool, nothing heavy is running and the Mac still crawls, heat is not the reason. These are:</p>
+<div class="card"><table>
+<tr><th>Cause</th><th>Typical signs</th></tr>
+<tr><td>A temperature sensor that is missing or broken</td><td>Often after a repair or liquid contact; the fan may run at full speed too</td></tr>
+<tr><td>Battery failing, disconnected or not recognised</td><td>Slow on battery or without one, service message in System Settings › Battery</td></tr>
+<tr><td>Weak or faulty adapter or cable</td><td>Goes away with another adapter, or on battery</td></tr>
+</table></div>
+
+<h2>4. Find the sensor</h2>
+<p>A sensor that reads an impossible value is easy to spot: far below zero looks like an open circuit, far above 100 °C on a cool Mac like
+a short. A sensor that is stuck at a believable value is harder. It only shows when you load the Mac and that one sensor does not move
+with its neighbours.</p>
+<p>In FixStat: <strong>Tools › Hardware check › Temperature sensors</strong>, with <strong>Also under CPU and GPU load</strong> turned on. It
+lists suspicious sensors by name, and also tells you when the system takes a large share of the CPU while little else is running, or when
+an Intel CPU is limited although it is cool.</p>
+<figure><img src="../screenshots/en/sensor-check.png" alt="FixStat&#x27;s temperature sensor check, shown with two simulated faults" width="1360" height="940" loading="lazy"><figcaption>FixStat&#x27;s temperature sensor check, shown with two simulated faults</figcaption></figure>
+<p>Not every odd value is a fault: some sensors in the list are simply not fitted on a given model. Compare with a good Mac of the same
+model, or look yours up in the <a href="../models/">list of Mac models</a>.</p>
+
+<h2>5. What not to do</h2>
+<p>Old guides suggest deleting or renaming a system file (<code>IOPlatformPluginFamily.kext</code>) so that macOS stops limiting the CPU.
+Do not. It removes the protection and leaves the fault in place, and current macOS versions protect that file anyway.</p>
+
+<h2>6. If nothing helps</h2>
+<p>On Intel, <a href="https://support.apple.com/en-us/102605">reset the SMC</a>. Start in <strong>safe mode</strong>: if the Mac is fast there,
+suspect software such as an old driver or extension. If it is just as slow and cool, it is time for a board-level look at the sensors
+and the power circuits.</p>
+
+<div class="short"><p>FixStat is a free, open-source Mac diagnostics app. It only reads: it never changes fan speeds or other hardware settings, and it collects no data.</p><p><a href="https://github.com/Lapsely/fixstat/releases/latest/download/FixStat.dmg">Download FixStat</a> · <a href="https://github.com/Lapsely/fixstat/blob/main/INSTALL.md">Install steps</a></p></div>
+<h2>More guides</h2>
+<div class="grid"><a href="macbook-fan-always-full-speed.html"><strong>MacBook fan always at full speed: how to find the cause</strong></a><a href="macbook-battery-drains-when-off-or-asleep.html"><strong>MacBook battery drains while shut down or asleep: how to find out why</strong></a><a href="is-my-macbook-battery-original.html"><strong>Is my MacBook battery original? How to check</strong></a></div>
+</div>
+<footer>
+  <div class="wrap article">
+    <a href="../">FixStat</a>
+    · <a href="../guides/">Guides</a>
+    · <a href="../models/">Mac models</a>
+    · <a href="https://github.com/Lapsely/fixstat">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

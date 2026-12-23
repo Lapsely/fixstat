@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lapsely.github.io/fixstat/</loc></url>
+  <url><loc>https://lapsely.github.io/fixstat/guides/</loc></url>
+  <url><loc>https://lapsely.github.io/fixstat/guides/is-my-macbook-battery-original.html</loc></url>
+  <url><loc>https://lapsely.github.io/fixstat/guides/kernel-task-high-cpu-mac.html</loc></url>
+  <url><loc>https://lapsely.github.io/fixstat/guides/macbook-battery-drains-when-off-or-asleep.html</loc></url>
+  <url><loc>https://lapsely.github.io/fixstat/guides/macbook-fan-always-full-speed.html</loc></url>
+  <url><loc>https://lapsely.github.io/fixstat/guides/tr/</loc></url>
+  <url><loc>https://lapsely.github.io/fixstat/guides/tr/kernel-task-yuksek-islemci-kullanimi.html</loc></url>
+  <url><loc>https://lapsely.github.io/fixstat/guides/tr/macbook-fani-surekli-tam-devirde.html</loc></url>
+  <url><loc>https://lapsely.github.io/fixstat/guides/tr/macbook-kapaliyken-pil-bitiyor.html</loc></url>
+  <url><loc>https://lapsely.github.io/fixstat/guides/tr/macbook-pili-orijinal-mi.html</loc></url>
   <url><loc>https://lapsely.github.io/fixstat/models/</loc></url>
   <url><loc>https://lapsely.github.io/fixstat/models/mac14-2.html</loc></url>
   <url><loc>https://lapsely.github.io/fixstat/models/mac14-7.html</loc></url>

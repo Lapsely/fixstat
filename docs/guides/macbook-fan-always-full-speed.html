@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacBook fan always at full speed: how to find the cause</title>
+<meta name="description" content="MacBook fan loud all the time, even when the Mac is cool? How to tell load and dust from a missing temperature sensor, a bad fan or a fault in the fan circuit.">
+<link rel="canonical" href="https://lapsely.github.io/fixstat/guides/macbook-fan-always-full-speed.html">
+<link rel="alternate" hreflang="en" href="https://lapsely.github.io/fixstat/guides/macbook-fan-always-full-speed.html">
+<link rel="alternate" hreflang="tr" href="https://lapsely.github.io/fixstat/guides/tr/macbook-fani-surekli-tam-devirde.html">
+<link rel="alternate" hreflang="x-default" href="https://lapsely.github.io/fixstat/guides/macbook-fan-always-full-speed.html">
+<link rel="icon" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MacBook fan always at full speed: how to find the cause">
+<meta property="og:description" content="MacBook fan loud all the time, even when the Mac is cool? How to tell load and dust from a missing temperature sensor, a bad fan or a fault in the fan circuit.">
+<meta property="og:url" content="https://lapsely.github.io/fixstat/guides/macbook-fan-always-full-speed.html">
+<meta property="og:image" content="https://lapsely.github.io/fixstat/icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MacBook fan always at full speed: how to find the cause", "description": "MacBook fan loud all the time, even when the Mac is cool? How to tell load and dust from a missing temperature sensor, a bad fan or a fault in the fan circuit.", "inLanguage": "en", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": "https://lapsely.github.io/fixstat/guides/macbook-fan-always-full-speed.html", "publisher": {"@type": "Organization", "name": "FixStat", "url": "https://lapsely.github.io/fixstat/"}}</script>
+<style>
+  :root { --bg: #fbfbfd; --surface: #ffffff; --text: #1d1d1f; --muted: #5f6368; --line: #e3e3e8;
+          --accent: #0a66d8; --code: #f2f2f5; --ok: #1f7a3a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --surface: #1b1c1f; --text: #f2f2f4; --muted: #a3a6ad; --line: #2c2e33;
+            --accent: #3d8bff; --code: #24262a; --ok: #4cc27a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 40px 0 16px; }
+  nav { font-size: 14px; color: var(--muted); }
+  nav a, a { color: var(--accent); }
+  h1 { font-size: 32px; line-height: 1.15; margin: 10px 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 32px 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 8px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 4px; font-size: 15px; }
+  .facts span { color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
+  .ok { color: var(--ok); }
+  .muted { color: var(--muted); }
+  .jump { font-size: 15px; margin: 6px 0 0; }
+  .count { color: var(--muted); font-weight: 500; font-size: 15px; margin-left: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .grid a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+            padding: 14px 16px; text-decoration: none; color: var(--text); }
+  .grid a strong { display: block; }
+  .grid a span { color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+
+  .article { max-width: 760px; }
+  .article p, .article li { font-size: 17px; }
+  .article li { margin: 6px 0; }
+  .article h2 { font-size: 24px; margin-top: 40px; }
+  .short { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; margin: 18px 0; }
+  pre { background: var(--code); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 14px; }
+  pre code { background: none; padding: 0; }
+  figure { margin: 20px 0; }
+  figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap article">
+<header><nav><a href="../">FixStat</a> › <a href="./">Guides</a> · <a href="../guides/tr/macbook-fani-surekli-tam-devirde.html" hreflang="tr" lang="tr">Türkçe</a></nav>
+<h1>MacBook fan always at full speed: how to find the cause</h1>
+<p class="muted">Updated: <time datetime="2026-12-23">2026-12-23</time></p></header>
+<div class="short"><p><strong>In short</strong></p><p>If the Mac is <strong>hot</strong>, look for load, dust or poor cooling. If it is <strong>cool</strong> and the fan still roars, the usual suspects are a temperature sensor the Mac cannot read, the fan or its circuit, or a battery or charging fault.</p></div>
+
+<h2>1. Is the Mac really busy?</h2>
+<p>Open <strong>Activity Monitor › CPU</strong> and sort by % CPU. A video export, a browser tab gone wild or Spotlight
+indexing after an update are normal reasons for a loud fan. Quit the process and wait a few minutes.</p>
+<p>If <code>kernel_task</code> is at the top, read <a href="kernel-task-high-cpu-mac.html">the kernel_task guide</a>: it is usually a symptom, not the cause.</p>
+
+<h2>2. Hot or cool?</h2>
+<p>This one question splits the problem in two. Look at the CPU temperature and the fan speed together, with nothing heavy running.</p>
+<div class="card"><table>
+<tr><th>CPU temperature</th><th>Fan</th><th>Points to</th></tr>
+<tr><td>High, with load</td><td>Fast</td><td>Normal, or the cooling is weak: dust, dried thermal paste, blocked vents</td></tr>
+<tr><td>High, without load</td><td>Fast</td><td>Bad contact between heatsink and chip, blocked cooling, or a hidden process</td></tr>
+<tr><td>Low (below about 65 °C)</td><td>Near its maximum</td><td>A missing or broken sensor, a battery or adapter fault, or the fan circuit</td></tr>
+</table></div>
+
+<h2>3. Reset the SMC (Intel only)</h2>
+<p>On Intel Macs an SMC reset is quick and can clear a stuck state. Apple lists the key combinations for each type of Mac in
+<a href="https://support.apple.com/en-us/102605">Reset the SMC of your Mac</a>. Macs with Apple silicon have no separate reset: a
+restart does it. If the fan is loud again right after the reset, it is most likely hardware.</p>
+
+<h2>4. Run Apple Diagnostics</h2>
+<p>Disconnect everything except power. On Apple silicon hold the power button until the startup options appear, then press
+<strong>Command-D</strong>. On Intel, hold <strong>D</strong> while starting. Codes that begin with <code>PPF</code> are about the
+fan. A clean result does not rule out a sensor or board fault.</p>
+
+<h2>5. Compare the fan with what the Mac asks for</h2>
+<p>The SMC gives every fan a target speed. The real speed should follow it within a few hundred rpm. That comparison tells you
+where to look:</p>
+<ul>
+<li><strong>Target high, fan high:</strong> the fan obeys. Something makes the SMC ask for full speed, so check the sensors next.</li>
+<li><strong>Target high, fan slow or stopped:</strong> a worn, dirty or blocked fan, or its connector.</li>
+<li><strong>Target low, fan at full speed:</strong> the SMC has lost control of the fan. Suspect the fan's control (PWM) line, its
+connector or the drive circuit on the board.</li>
+</ul>
+<p>A real example of the last case: a 13-inch MacBook Pro M1 with liquid damage ran its fan at 7,500 rpm while the SMC asked for 0.</p>
+<p>In FixStat: <strong>Tools › Hardware check › Fans</strong> loads the CPU and GPU for 90 seconds and checks whether every fan
+follows its target.</p>
+
+<h2>6. Check the temperature sensors</h2>
+<p>When a sensor is missing, the SMC cannot know how hot that part is, and it plays safe with a fast fan. This is common after a
+repair: a flex cable that is not seated, a damaged connector, a missing sensor on the board.</p>
+<p>In FixStat: <strong>Tools › Hardware check › Temperature sensors</strong> watches every sensor, with an optional load, and lists the
+ones that look open, shorted, frozen or missing.</p>
+<figure><img src="../screenshots/en/sensor-check.png" alt="FixStat&#x27;s temperature sensor check, shown with two simulated faults" width="1360" height="940" loading="lazy"><figcaption>FixStat&#x27;s temperature sensor check, shown with two simulated faults</figcaption></figure>
+
+<h2>7. Battery and adapter</h2>
+<p>A failing or disconnected battery can also make a Mac slow with a loud fan. Check the battery condition in
+<strong>System Settings › Battery</strong> and try another known-good adapter.</p>
+
+<h2>When to stop</h2>
+<p>If the Mac has been in contact with liquid, shut it down and do not charge it: corrosion continues while it is powered. A fan at
+full speed on a cool Mac is not dangerous by itself, but the missing sensor behind it can hide real overheating.</p>
+
+<div class="short"><p>FixStat is a free, open-source Mac diagnostics app. It only reads: it never changes fan speeds or other hardware settings, and it collects no data.</p><p><a href="https://github.com/Lapsely/fixstat/releases/latest/download/FixStat.dmg">Download FixStat</a> · <a href="https://github.com/Lapsely/fixstat/blob/main/INSTALL.md">Install steps</a></p></div>
+<h2>More guides</h2>
+<div class="grid"><a href="kernel-task-high-cpu-mac.html"><strong>kernel_task using a lot of CPU on a Mac: what it means</strong></a><a href="macbook-battery-drains-when-off-or-asleep.html"><strong>MacBook battery drains while shut down or asleep: how to find out why</strong></a><a href="is-my-macbook-battery-original.html"><strong>Is my MacBook battery original? How to check</strong></a></div>
+</div>
+<footer>
+  <div class="wrap article">
+    <a href="../">FixStat</a>
+    · <a href="../guides/">Guides</a>
+    · <a href="../models/">Mac models</a>
+    · <a href="https://github.com/Lapsely/fixstat">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

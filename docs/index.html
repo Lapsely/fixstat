@@ -56,6 +56,7 @@
   h2 { font-size: 28px; margin: 0 0 20px; letter-spacing: -0.01em; }
   section { margin-bottom: 64px; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
   .card h3 { margin: 0 0 8px; font-size: 18px; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
@@ -68,7 +69,7 @@
     header { padding-top: 48px; }
     h1 { font-size: 34px; }
     .lead { font-size: 18px; }
-    .shots, .grid { grid-template-columns: 1fr; }
+    .shots, .grid, .grid.two { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -83,6 +84,7 @@
       <a class="btn primary" href="https://github.com/Lapsely/fixstat/releases/latest/download/FixStat.dmg">Download FixStat.dmg</a>
       <a class="btn secondary" href="https://github.com/Lapsely/fixstat">Source on GitHub</a>
       <a class="btn secondary" href="models/">Mac models</a>
+      <a class="btn secondary" href="guides/">Guides</a>
       <a class="btn secondary" href="https://github.com/sponsors/Lapsely">♥ Sponsor</a>
     </div>
     <p class="meta">macOS 10.13 or later (Intel) · macOS 11 or later (Apple Silicon) · one universal app · MIT license ·
@@ -130,6 +132,28 @@
     </div>
   </section>
 
+  <section>
+    <h2>Troubleshooting guides</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3><a href="guides/macbook-fan-always-full-speed.html">Fan always at full speed</a></h3>
+        <p>Tell load and dust from a missing sensor, a bad fan or a fault in the fan circuit.</p>
+      </div>
+      <div class="card">
+        <h3><a href="guides/kernel-task-high-cpu-mac.html">kernel_task using a lot of CPU</a></h3>
+        <p>Why macOS holds the processor back, and what to look for when the Mac is cool.</p>
+      </div>
+      <div class="card">
+        <h3><a href="guides/macbook-battery-drains-when-off-or-asleep.html">Battery drains while off or asleep</a></h3>
+        <p>Measure the drain and separate software wake-ups from the battery and the board.</p>
+      </div>
+      <div class="card">
+        <h3><a href="guides/is-my-macbook-battery-original.html">Is the battery original?</a></h3>
+        <p>Which gauge values give a copy away, and what no software can prove.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="wide">
     <h2>Live monitor</h2>
     <img src="screenshots/en/live-monitor.png" alt="Live monitor charting system power, a CPU rail and a CPU temperature during a load" width="1880" height="1440" loading="lazy">
@@ -148,6 +172,8 @@
     · <a href="https://github.com/sponsors/Lapsely">Sponsor</a>
     · <a href="https://github.com/Lapsely/fixstat/blob/main/README.tr.md">Türkçe</a>
     · <a href="models/">Mac models</a>
+    · <a href="guides/">Guides</a>
+    · <a href="guides/tr/">Rehberler</a>
     · <a href="https://github.com/Lapsely/fixstat/issues">Report a problem</a>
   </div>
 </footer>

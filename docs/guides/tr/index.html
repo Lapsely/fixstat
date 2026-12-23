@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac arıza rehberleri – FixStat</title>
+<meta name="description" content="Sık görülen MacBook arızaları adım adım nasıl daraltılır: önce neye bakılır, değerler ne anlatır, sorun ne zaman karttadır.">
+<link rel="canonical" href="https://lapsely.github.io/fixstat/guides/tr/">
+<link rel="alternate" hreflang="en" href="https://lapsely.github.io/fixstat/guides/">
+<link rel="alternate" hreflang="tr" href="https://lapsely.github.io/fixstat/guides/tr/">
+<link rel="alternate" hreflang="x-default" href="https://lapsely.github.io/fixstat/guides/">
+<link rel="icon" href="../../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mac arıza rehberleri – FixStat">
+<meta property="og:description" content="Sık görülen MacBook arızaları adım adım nasıl daraltılır: önce neye bakılır, değerler ne anlatır, sorun ne zaman karttadır.">
+<meta property="og:url" content="https://lapsely.github.io/fixstat/guides/tr/">
+<meta property="og:image" content="https://lapsely.github.io/fixstat/icon.png">
+<style>
+  :root { --bg: #fbfbfd; --surface: #ffffff; --text: #1d1d1f; --muted: #5f6368; --line: #e3e3e8;
+          --accent: #0a66d8; --code: #f2f2f5; --ok: #1f7a3a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --surface: #1b1c1f; --text: #f2f2f4; --muted: #a3a6ad; --line: #2c2e33;
+            --accent: #3d8bff; --code: #24262a; --ok: #4cc27a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 40px 0 16px; }
+  nav { font-size: 14px; color: var(--muted); }
+  nav a, a { color: var(--accent); }
+  h1 { font-size: 32px; line-height: 1.15; margin: 10px 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 32px 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 8px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 4px; font-size: 15px; }
+  .facts span { color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
+  .ok { color: var(--ok); }
+  .muted { color: var(--muted); }
+  .jump { font-size: 15px; margin: 6px 0 0; }
+  .count { color: var(--muted); font-weight: 500; font-size: 15px; margin-left: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .grid a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+            padding: 14px 16px; text-decoration: none; color: var(--text); }
+  .grid a strong { display: block; }
+  .grid a span { color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+
+  .article { max-width: 760px; }
+  .article p, .article li { font-size: 17px; }
+  .article li { margin: 6px 0; }
+  .article h2 { font-size: 24px; margin-top: 40px; }
+  .short { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; margin: 18px 0; }
+  pre { background: var(--code); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 14px; }
+  pre code { background: none; padding: 0; }
+  figure { margin: 20px 0; }
+  figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap article">
+<header><nav><a href="../../">FixStat</a> › Rehberler · <a href="../../guides/" hreflang="en" lang="en">English</a></nav>
+<h1>Mac arıza rehberleri</h1>
+<p class="lead">Sık görülen MacBook arızaları adım adım nasıl daraltılır: önce neye bakılır, değerler ne anlatır, sorun ne zaman karttadır.</p></header>
+<div class="grid"><a href="macbook-fani-surekli-tam-devirde.html"><strong>MacBook fanı sürekli tam devirde: sebebi nasıl bulunur?</strong></a><a href="kernel-task-yuksek-islemci-kullanimi.html"><strong>Mac&#x27;te kernel_task neden bu kadar CPU kullanıyor?</strong></a><a href="macbook-kapaliyken-pil-bitiyor.html"><strong>MacBook kapalıyken veya uykudayken pil bitiyor: sebebi nasıl bulunur?</strong></a><a href="macbook-pili-orijinal-mi.html"><strong>MacBook pili orijinal mi? Nasıl anlaşılır?</strong></a></div>
+</div>
+<footer>
+  <div class="wrap article">
+    <a href="../../">FixStat</a>
+    · <a href="../../guides/tr/">Rehberler</a>
+    · <a href="../../models/">Mac modelleri</a>
+    · <a href="https://github.com/Lapsely/fixstat">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

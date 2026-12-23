@@ -194,6 +194,20 @@ def group_section(anchor, title, lead, cards):
             "<div class=\"grid\">" + "".join(c["html"] for c in cards) + "</div>\n")
 
 
+def write_sitemap():
+    """Every page below docs/ (the model pages and make-guides.py's guides)."""
+    docs = os.path.join(ROOT, "docs")
+    paths = []
+    for folder, _, files in os.walk(docs):
+        for name in files:
+            if name.endswith(".html"):
+                path = os.path.relpath(os.path.join(folder, name), docs).replace(os.sep, "/")
+                paths.append(path[:-len("index.html")] if path.endswith("index.html") else path)
+    with open(os.path.join(docs, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in sorted(paths)) + "</urlset>\n")
+
+
 def main():
     sensor_map = load("SensorMaps/sensor-map.json")
     parts = load("SensorMaps/parts.json")
@@ -259,10 +273,7 @@ def main():
                      "Temperature sensor names and SMC keys per Mac model, and values of genuine Apple batteries and power "
                      "adapters, measured on the bench with FixStat.", SITE + "models/", body))
 
-    urls = [SITE, SITE + "models/"] + [SITE + f"models/{slug(m)}.html" for m in models]
-    with open(os.path.join(ROOT, "docs", "sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    write_sitemap()
     print(f"wrote {len(models)} model pages, the index and docs/sitemap.xml")
 
 

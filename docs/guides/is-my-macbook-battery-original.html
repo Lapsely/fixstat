@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is my MacBook battery original? How to check</title>
+<meta name="description" content="How to check whether a MacBook battery is a genuine Apple part: what macOS shows, which gauge values give a clone away, and why software alone can never prove it.">
+<link rel="canonical" href="https://lapsely.github.io/fixstat/guides/is-my-macbook-battery-original.html">
+<link rel="alternate" hreflang="en" href="https://lapsely.github.io/fixstat/guides/is-my-macbook-battery-original.html">
+<link rel="alternate" hreflang="tr" href="https://lapsely.github.io/fixstat/guides/tr/macbook-pili-orijinal-mi.html">
+<link rel="alternate" hreflang="x-default" href="https://lapsely.github.io/fixstat/guides/is-my-macbook-battery-original.html">
+<link rel="icon" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is my MacBook battery original? How to check">
+<meta property="og:description" content="How to check whether a MacBook battery is a genuine Apple part: what macOS shows, which gauge values give a clone away, and why software alone can never prove it.">
+<meta property="og:url" content="https://lapsely.github.io/fixstat/guides/is-my-macbook-battery-original.html">
+<meta property="og:image" content="https://lapsely.github.io/fixstat/icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Is my MacBook battery original? How to check", "description": "How to check whether a MacBook battery is a genuine Apple part: what macOS shows, which gauge values give a clone away, and why software alone can never prove it.", "inLanguage": "en", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": "https://lapsely.github.io/fixstat/guides/is-my-macbook-battery-original.html", "publisher": {"@type": "Organization", "name": "FixStat", "url": "https://lapsely.github.io/fixstat/"}}</script>
+<style>
+  :root { --bg: #fbfbfd; --surface: #ffffff; --text: #1d1d1f; --muted: #5f6368; --line: #e3e3e8;
+          --accent: #0a66d8; --code: #f2f2f5; --ok: #1f7a3a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --surface: #1b1c1f; --text: #f2f2f4; --muted: #a3a6ad; --line: #2c2e33;
+            --accent: #3d8bff; --code: #24262a; --ok: #4cc27a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 40px 0 16px; }
+  nav { font-size: 14px; color: var(--muted); }
+  nav a, a { color: var(--accent); }
+  h1 { font-size: 32px; line-height: 1.15; margin: 10px 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 32px 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 8px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 4px; font-size: 15px; }
+  .facts span { color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
+  .ok { color: var(--ok); }
+  .muted { color: var(--muted); }
+  .jump { font-size: 15px; margin: 6px 0 0; }
+  .count { color: var(--muted); font-weight: 500; font-size: 15px; margin-left: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .grid a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+            padding: 14px 16px; text-decoration: none; color: var(--text); }
+  .grid a strong { display: block; }
+  .grid a span { color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+
+  .article { max-width: 760px; }
+  .article p, .article li { font-size: 17px; }
+  .article li { margin: 6px 0; }
+  .article h2 { font-size: 24px; margin-top: 40px; }
+  .short { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; margin: 18px 0; }
+  pre { background: var(--code); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 14px; }
+  pre code { background: none; padding: 0; }
+  figure { margin: 20px 0; }
+  figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap article">
+<header><nav><a href="../">FixStat</a> › <a href="./">Guides</a> · <a href="../guides/tr/macbook-pili-orijinal-mi.html" hreflang="tr" lang="tr">Türkçe</a></nav>
+<h1>Is my MacBook battery original? How to check</h1>
+<p class="muted">Updated: <time datetime="2026-12-23">2026-12-23</time></p></header>
+<div class="short"><p><strong>In short</strong></p><p>No software can <strong>prove</strong> that a MacBook battery is original, because a copy can report any value. But many copies get details wrong, and those can be checked in a few minutes. Several mismatches together are a strong sign.</p></div>
+
+<h2>1. What macOS tells you</h2>
+<p><strong>System Settings › Battery</strong> shows the battery's condition and its maximum capacity on recent versions. That is about health,
+not origin: a good copy can show “Normal”.</p>
+<p>Since macOS 26, Macs with Apple silicon have a <a href="https://support.apple.com/en-us/123123">Parts &amp; Service</a> section under
+<strong>General › About</strong> after a repair. Apple's list of covered parts names the logic board, the Touch ID board and, on some models,
+the lid angle sensor or display. At the time of writing, the battery is <strong>not</strong> on it.</p>
+
+<h2>2. Read the battery's own data</h2>
+<p>Every MacBook battery has a small chip, the gauge, that reports its values. To see the basic ones in Terminal:</p>
+<pre><code>ioreg -rn AppleSmartBattery | grep -oE '"(DeviceName|DesignCapacity|CycleCount)" ?= ?"?[A-Za-z0-9]+"?' | sort -u</code></pre>
+<p>Compare <code>DesignCapacity</code> and <code>DeviceName</code> with an original pack of the same model. The
+<a href="../models/">Mac model pages</a> list the values recorded from genuine packs, where we have them.</p>
+
+<h2>3. Signs of a copy</h2>
+<div class="card"><table>
+<tr><th>What you see</th><th>Why it matters</th></tr>
+<tr><td>Different gauge chip or design capacity than the model's original</td><td>Original packs of one model share these values</td></tr>
+<tr><td>Number of cells does not match</td><td>The pack was built differently</td></tr>
+<tr><td>Manufacturer data or serial number empty or too short</td><td>Original packs carry both</td></tr>
+<tr><td>Cell capacity (Qmax) far above the design capacity</td><td>Made-up data: we have seen 7,150 mAh on a 4,270 mAh pack</td></tr>
+<tr><td>Almost no cycles but thousands of operating hours</td><td>The counter was reset, or the record is not real</td></tr>
+<tr><td>The pack is older than the Mac model</td><td>A used pack, or a made-up record</td></tr>
+</table></div>
+<p>A good example: aftermarket packs from four different MacBook Pro models all reported the same life story, 28,160 operating hours at an
+average of 27.3 °C. A real gauge keeps counting, so no two packs should match like that.</p>
+
+<h2>4. Let FixStat compare them</h2>
+<p><strong>Tools › Battery details › Originality check</strong> goes through these points and gives one of three answers:</p>
+<ul>
+<li><strong>Consistent with a genuine part:</strong> the values match. This is not proof.</li>
+<li><strong>Suspicious:</strong> at least one value does not fit. The list shows which.</li>
+<li><strong>Not enough reference data:</strong> we have not recorded enough original packs of this model yet.</li>
+</ul>
+<p>On macOS 10.15 and older, some of the data is not published for any battery, so missing values there mean nothing.</p>
+
+<h2>5. Not original does not always mean bad</h2>
+<p>A decent aftermarket battery can work well, and an original one can be worn out. What counts in daily use:</p>
+<ul>
+<li>Does it deliver its capacity? A full discharge under a steady load shows it (<strong>Tools › Battery capacity test</strong>).</li>
+<li>Do the cells stay close together? A large gap between cells is a bad sign in any pack.</li>
+<li>Does the Mac turn off with charge left? Then the pack cannot deliver what it claims.</li>
+</ul>
+<p>If the battery is swollen, its origin no longer matters: stop using the Mac and have it replaced.</p>
+
+<h2>Buying a used MacBook?</h2>
+<p>Ask for the battery details before you pay, and compare the cycle count with the age and look of the Mac. A five-year-old Mac with 3
+cycles has had a battery change or a reset. That can be perfectly fine, but the seller should be able to explain it.</p>
+
+<div class="short"><p>FixStat is a free, open-source Mac diagnostics app. It only reads: it never changes fan speeds or other hardware settings, and it collects no data.</p><p><a href="https://github.com/Lapsely/fixstat/releases/latest/download/FixStat.dmg">Download FixStat</a> · <a href="https://github.com/Lapsely/fixstat/blob/main/INSTALL.md">Install steps</a></p></div>
+<h2>More guides</h2>
+<div class="grid"><a href="macbook-fan-always-full-speed.html"><strong>MacBook fan always at full speed: how to find the cause</strong></a><a href="kernel-task-high-cpu-mac.html"><strong>kernel_task using a lot of CPU on a Mac: what it means</strong></a><a href="macbook-battery-drains-when-off-or-asleep.html"><strong>MacBook battery drains while shut down or asleep: how to find out why</strong></a></div>
+</div>
+<footer>
+  <div class="wrap article">
+    <a href="../">FixStat</a>
+    · <a href="../guides/">Guides</a>
+    · <a href="../models/">Mac models</a>
+    · <a href="https://github.com/Lapsely/fixstat">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

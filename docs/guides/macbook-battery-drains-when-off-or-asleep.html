@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacBook battery drains while shut down or asleep: how to find out why</title>
+<meta name="description" content="MacBook loses charge overnight with the lid closed or even when it is off? How to measure the drain in mA and tell software wake-ups from a weak battery or a leak on the board.">
+<link rel="canonical" href="https://lapsely.github.io/fixstat/guides/macbook-battery-drains-when-off-or-asleep.html">
+<link rel="alternate" hreflang="en" href="https://lapsely.github.io/fixstat/guides/macbook-battery-drains-when-off-or-asleep.html">
+<link rel="alternate" hreflang="tr" href="https://lapsely.github.io/fixstat/guides/tr/macbook-kapaliyken-pil-bitiyor.html">
+<link rel="alternate" hreflang="x-default" href="https://lapsely.github.io/fixstat/guides/macbook-battery-drains-when-off-or-asleep.html">
+<link rel="icon" href="../icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MacBook battery drains while shut down or asleep: how to find out why">
+<meta property="og:description" content="MacBook loses charge overnight with the lid closed or even when it is off? How to measure the drain in mA and tell software wake-ups from a weak battery or a leak on the board.">
+<meta property="og:url" content="https://lapsely.github.io/fixstat/guides/macbook-battery-drains-when-off-or-asleep.html">
+<meta property="og:image" content="https://lapsely.github.io/fixstat/icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MacBook battery drains while shut down or asleep: how to find out why", "description": "MacBook loses charge overnight with the lid closed or even when it is off? How to measure the drain in mA and tell software wake-ups from a weak battery or a leak on the board.", "inLanguage": "en", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntityOfPage": "https://lapsely.github.io/fixstat/guides/macbook-battery-drains-when-off-or-asleep.html", "publisher": {"@type": "Organization", "name": "FixStat", "url": "https://lapsely.github.io/fixstat/"}}</script>
+<style>
+  :root { --bg: #fbfbfd; --surface: #ffffff; --text: #1d1d1f; --muted: #5f6368; --line: #e3e3e8;
+          --accent: #0a66d8; --code: #f2f2f5; --ok: #1f7a3a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --surface: #1b1c1f; --text: #f2f2f4; --muted: #a3a6ad; --line: #2c2e33;
+            --accent: #3d8bff; --code: #24262a; --ok: #4cc27a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 40px 0 16px; }
+  nav { font-size: 14px; color: var(--muted); }
+  nav a, a { color: var(--accent); }
+  h1 { font-size: 32px; line-height: 1.15; margin: 10px 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 32px 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 8px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 4px; font-size: 15px; }
+  .facts span { color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
+  .ok { color: var(--ok); }
+  .muted { color: var(--muted); }
+  .jump { font-size: 15px; margin: 6px 0 0; }
+  .count { color: var(--muted); font-weight: 500; font-size: 15px; margin-left: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .grid a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+            padding: 14px 16px; text-decoration: none; color: var(--text); }
+  .grid a strong { display: block; }
+  .grid a span { color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+
+  .article { max-width: 760px; }
+  .article p, .article li { font-size: 17px; }
+  .article li { margin: 6px 0; }
+  .article h2 { font-size: 24px; margin-top: 40px; }
+  .short { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; margin: 18px 0; }
+  pre { background: var(--code); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 14px; }
+  pre code { background: none; padding: 0; }
+  figure { margin: 20px 0; }
+  figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap article">
+<header><nav><a href="../">FixStat</a> › <a href="./">Guides</a> · <a href="../guides/tr/macbook-kapaliyken-pil-bitiyor.html" hreflang="tr" lang="tr">Türkçe</a></nav>
+<h1>MacBook battery drains while shut down or asleep: how to find out why</h1>
+<p class="muted">Updated: <time datetime="2026-12-23">2026-12-23</time></p></header>
+<div class="short"><p><strong>In short</strong></p><p>First find out <strong>when</strong> it drains. Only asleep: usually something keeps waking the Mac, and settings can fix it. Also when <strong>fully shut down</strong>: software is out of the picture, and it is the battery or the board.</p></div>
+
+<h2>1. Asleep is not off</h2>
+<p>Closing the lid puts a MacBook to sleep. To test the other case, choose <strong>Apple menu › Shut Down</strong>. Do each test for a
+whole night, on battery, with nothing plugged in: a USB stick, a dongle or a display adapter can draw power on its own.</p>
+
+<h2>2. Measure it</h2>
+<p>Write down the percentage before and after. Percentages are coarse, so a short test tells you little. As a rough guide, for a battery of
+about 4,400 mAh over 8 hours:</p>
+<div class="card"><table>
+<tr><th>Mac is…</th><th>Usual</th><th>Raised</th><th>High</th></tr>
+<tr><td>Asleep</td><td>under 20 mA (up to 4 %)</td><td>20 – 50 mA (4 – 9 %)</td><td>over 50 mA (more than 9 %)</td></tr>
+<tr><td>Shut down</td><td>under 10 mA (up to 2 %)</td><td>10 – 30 mA (2 – 5 %)</td><td>over 30 mA (more than 5 %)</td></tr>
+</table></div>
+<p class="muted">These are FixStat's rough levels, not Apple's specifications. Models differ.</p>
+<p>FixStat reads the charge in mAh from the battery's own gauge before and after, which is much finer than the percentage. Turn on
+<strong>Open at login</strong>, let the Mac sleep or shut it down for at least three hours on battery, then open
+<strong>Tools › Sleep and wake › Drain detective</strong>.</p>
+
+<h2>3. It only drains asleep</h2>
+<p>A sleeping Mac wakes up briefly with the screen off to check mail, the network or notifications. macOS calls these <em>dark wakes</em>. A
+few per night are normal, several per hour are not. To see them:</p>
+<pre><code>pmset -g log | grep DarkWake | tail -20</code></pre>
+<p>The part after <code>due to</code> names what woke the Mac. Then try, one at a time:</p>
+<ul>
+<li><strong>System Settings › Battery › Options:</strong> set <strong>Wake for network access</strong> to Never or Only on Power Adapter.</li>
+<li>On Intel Macs, turn off <strong>Power Nap</strong> on battery.</li>
+<li>Turn off Bluetooth for a night, in case a mouse or headset keeps waking the Mac.</li>
+<li>If the Mac never falls asleep at all, <code>pmset -g assertions</code> shows which app prevents it.</li>
+</ul>
+<p>Some guides also turn off <code>tcpkeepalive</code>. That can break Find My while the Mac sleeps, so we would leave it on.</p>
+<p>If there are hardly any dark wakes and the drain is still high, a circuit stays powered in sleep that should not. That is a hardware
+fault.</p>
+
+<h2>4. It drains while shut down too</h2>
+<p>With macOS out of the way, two suspects are left:</p>
+<ul>
+<li><strong>The battery itself.</strong> A worn cell can discharge on its own. One cell that always ends up lower than the others is a strong
+hint. FixStat shows the cell voltages, and the drain detective compares the loss of each cell when the gauge has measured them.</li>
+<li><strong>The board.</strong> Some power rails stay on even when the Mac is off. A leaking capacitor or corrosion there drains the battery
+quietly.</li>
+</ul>
+<p>To separate them on the bench: disconnect the battery from the board overnight and compare its voltage before and after. If the pack
+loses charge on its own, it is the pack. If it holds, measure the current the board draws while it is off, and look for a warm spot with
+a thermal camera.</p>
+
+<h2>5. Do not wait too long</h2>
+<p>A battery that stays empty for weeks can be damaged permanently. If you store the Mac, leave it about half full. If the trackpad
+has lifted or the case no longer closes flat, the battery is swollen: stop using and charging the Mac, and have the battery replaced.</p>
+
+<div class="short"><p>FixStat is a free, open-source Mac diagnostics app. It only reads: it never changes fan speeds or other hardware settings, and it collects no data.</p><p><a href="https://github.com/Lapsely/fixstat/releases/latest/download/FixStat.dmg">Download FixStat</a> · <a href="https://github.com/Lapsely/fixstat/blob/main/INSTALL.md">Install steps</a></p></div>
+<h2>More guides</h2>
+<div class="grid"><a href="macbook-fan-always-full-speed.html"><strong>MacBook fan always at full speed: how to find the cause</strong></a><a href="kernel-task-high-cpu-mac.html"><strong>kernel_task using a lot of CPU on a Mac: what it means</strong></a><a href="is-my-macbook-battery-original.html"><strong>Is my MacBook battery original? How to check</strong></a></div>
+</div>
+<footer>
+  <div class="wrap article">
+    <a href="../">FixStat</a>
+    · <a href="../guides/">Guides</a>
+    · <a href="../models/">Mac models</a>
+    · <a href="https://github.com/Lapsely/fixstat">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>
