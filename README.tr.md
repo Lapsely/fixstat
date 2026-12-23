@@ -4,7 +4,7 @@
 
 **Kart seviyesinde Mac tamiri için yapılmış, ücretsiz ve açık kaynak bir macOS menü çubuğu izleme uygulaması.**
 
-[English](README.md)
+[English](README.md) · [简体中文](README.zh-CN.md)
 
 > **macOS 10.13 High Sierra ve üstünde** (Intel) ve **macOS 11 Big Sur ve üstünde** (Apple
 > Silicon) çalışır — tek bir universal uygulama. macOS 14 ve sonrasında SwiftUI arayüzü,

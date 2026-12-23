@@ -4,7 +4,7 @@
 
 **A free, open-source menu bar monitor for macOS, built for board-level Mac repair.**
 
-[Türkçe](README.tr.md)
+[Türkçe](README.tr.md) · [简体中文](README.zh-CN.md)
 
 > **Runs on macOS 10.13 High Sierra or later** (Intel) and **macOS 11 Big Sur or later**
 > (Apple Silicon) — one universal app. macOS 14 and later get the SwiftUI interface, older

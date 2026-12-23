@@ -703,6 +703,8 @@ build/FixStat.app/Contents/MacOS/FixStat --export report.csv|report.json|report.
   keep them in sync. The site address is `SITE` in `make-model-pages.py`; both scripts write the sitemap from `docs/`.
 
 - Keep `README.md` and `README.tr.md` in sync, including the verified models table.
+  `README.zh-CN.md` is a short overview without the table: update it only when requirements, install steps,
+  privacy or main features change.
   The same applies to `INSTALL.md` / `INSTALL.tr.md` and the bilingual
   `packaging/INSTALL.txt` (user-facing installation steps).
 - Screenshots: English ones in README.md, Turkish ones in README.tr.md; check every
