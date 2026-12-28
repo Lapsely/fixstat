@@ -144,7 +144,7 @@
       "gauges": ["bq20z451"],
       "cellCount": 3,
       "cellVendors": ["ATL"],
-      "samples": 1
+      "samples": 2
     },
     "MacBookPro17,1": {
       "designCapacity": [5103],
@@ -171,7 +171,7 @@
       "watts": 94,
       "profiles": [[5000, 3000], [9000, 3000], [15000, 3000], [20000, 4700]],
       "firmware": ["01070051"],
-      "samples": 17
+      "samples": 18
     },
     {
       "id": "0x1656",
