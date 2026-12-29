@@ -105,6 +105,7 @@ struct TechnicianPanel: View {
                     }
                 }
             }
+            if let warning = monitor.batteryWarning { BatteryWarning(text: warning) }
         }
     }
 

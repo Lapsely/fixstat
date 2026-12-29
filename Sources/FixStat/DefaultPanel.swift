@@ -49,6 +49,7 @@ struct DefaultPanel: View {
                 stat("Temperature", battery.temperature.map { Format.degrees($0) })
             }
             .padding(.top, 2)
+            if let warning = monitor.batteryWarning { BatteryWarning(text: warning) }
         }
     }
 
@@ -129,5 +130,22 @@ struct DefaultPanel: View {
                 }
             }
         }
+    }
+}
+
+/// macOS asks for battery service (both panels).
+@available(macOS 14.0, *)
+struct BatteryWarning: View {
+    let text: String
+
+    var body: some View {
+        Label {
+            Text(verbatim: text).fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "exclamationmark.triangle.fill")
+        }
+        .font(.callout)
+        .foregroundStyle(TemperatureColor.hot)
+        .padding(.top, 2)
     }
 }

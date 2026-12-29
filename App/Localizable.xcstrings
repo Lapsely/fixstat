@@ -2532,16 +2532,6 @@
         }
       }
     },
-    "Check battery" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bataryayı kontrol et"
-          }
-        }
-      }
-    },
     "Check capacity" : {
       "localizations" : {
         "tr" : {
@@ -8882,16 +8872,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seri no %@"
-          }
-        }
-      }
-    },
-    "Service recommended" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Servis önerilir"
           }
         }
       }

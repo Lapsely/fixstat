@@ -86,8 +86,8 @@ public enum PartText {
     public static func condition(_ value: String) -> String {
         switch value.lowercased() {
         case "good", "normal": L("Normal")
-        case "check battery": L("Check battery")
-        case "service recommended": L("Service recommended")
+        // "Check Battery", "Fair", "Poor": macOS' own value, in English in every language on purpose
+        // (macOS itself shows all three as "Service Recommended").
         default: value
         }
     }

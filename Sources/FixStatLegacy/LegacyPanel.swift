@@ -82,7 +82,7 @@ final class LegacyPanelController: NSViewController {
     private func currentStructureKey() -> String {
         let shown = shownSensors
         var parts = [technicianMode ? "tech" : "default", core.battery == nil ? "nobattery" : "battery",
-                     "update \(UpdateChecker.shared.available?.version ?? "")",
+                     "update \(UpdateChecker.shared.available?.version ?? "")", "service \(core.batteryWarning ?? "")",
                      "fans \(core.fans.count)", "all \(showAll)", "unmatched \(showUnmatched)"]
         if technicianMode {
             parts.append("cells \(core.battery?.cellVoltages?.count ?? 0)")
@@ -167,7 +167,12 @@ final class LegacyPanelController: NSViewController {
             hStack([percent, time, makeSpacer()], alignment: .firstBaseline),
             bar,
             tiles,
-        ], spacing: 8)
+        ] + batteryWarningRow(), spacing: 8)
+    }
+
+    /// macOS asks for battery service: one line below the values (the structure key rebuilds the panel when it changes).
+    private func batteryWarningRow() -> [NSView] {
+        core.batteryWarning.map { [makeLabel("⚠︎ " + $0, weight: .medium, color: LegacyStyle.hot)] } ?? []
     }
 
     private func valueTile(_ title: String) -> (view: NSView, value: NSTextField) {
@@ -340,7 +345,7 @@ final class LegacyPanelController: NSViewController {
             line.distribution = .fillEqually
             views.append(line)
         }
-        return column(views, spacing: 6)
+        return column(views + batteryWarningRow(), spacing: 6)
     }
 
     private func cellSection(count: Int) -> NSView {

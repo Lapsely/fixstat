@@ -21,6 +21,8 @@ final class Monitor {
     /// Sensor uid → °C.
     private(set) var values: [String: Double] = [:]
     private(set) var battery: BatteryInfo?
+    /// macOS asks for battery service (`MonitorCore.batteryWarning`).
+    private(set) var batteryWarning: String?
     private(set) var fans: [FanReading] = []
     private(set) var cpuUsage: Double?
     private(set) var memory: SystemStats.Memory?
@@ -147,6 +149,7 @@ final class Monitor {
         if core.sensors != sensors { sensors = core.sensors }
         if core.values != values { values = core.values }
         if core.battery != battery { battery = core.battery }
+        if core.batteryWarning != batteryWarning { batteryWarning = core.batteryWarning }
         if core.fans != fans { fans = core.fans }
         if core.cpuUsage != cpuUsage { cpuUsage = core.cpuUsage }
         if core.memory != memory { memory = core.memory }

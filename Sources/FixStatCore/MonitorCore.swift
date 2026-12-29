@@ -51,6 +51,7 @@ public final class MonitorCore {
     public var panelVisible = false {
         didSet {
             guard panelVisible != oldValue else { return }
+            if panelVisible { updateMacOSHealth() }
             refresh()
             scheduleTimer()
         }
@@ -101,6 +102,47 @@ public final class MonitorCore {
     public var lastFullSSDResult: FullSSDResult?
     /// Result of the last battery capacity test.
     public var lastCapacityResult: CapacityResult?
+
+    /// The battery condition macOS shows in System Settings. The power source API does not publish it on
+    /// recent macOS, so it comes from system_profiler (about a second): in the background at launch and
+    /// when the panel opens, at most once an hour.
+    public private(set) var macOSHealth: MacOSBatteryHealth?
+    private var macOSHealthRead = Date.distantPast
+    static let macOSHealthInterval: TimeInterval = 3600
+
+    /// "macOS battery condition: Service recommended" when macOS asks for service; nil while it is normal or unknown.
+    public var batteryWarning: String? { Self.batteryWarning(macOSHealth) }
+
+    static func batteryWarning(_ health: MacOSBatteryHealth?) -> String? {
+        guard let health, let condition = health.condition, !condition.isEmpty, !health.isGood else { return nil }
+        return L("macOS battery condition: %@", PartText.condition(condition))
+    }
+
+    /// `-FixStatSampleBatteryCondition "Service Recommended"` pretends a condition.
+    private static func readMacOSHealth() -> MacOSBatteryHealth? {
+        if let sample = UserDefaults.standard.string(forKey: "FixStatSampleBatteryCondition") {
+            return MacOSBatteryHealth(condition: sample, maximumCapacity: nil)
+        }
+        return MacOSBatteryHealth.read()
+    }
+
+    private func updateMacOSHealth() {
+        guard profile.hasBattery, Date().timeIntervalSince(macOSHealthRead) >= Self.macOSHealthInterval else { return }
+        macOSHealthRead = Date()
+        if CommandLine.arguments.contains("--snapshot") {
+            macOSHealth = Self.readMacOSHealth()
+            return
+        }
+        guard !CommandLine.arguments.contains("--export") else { return }
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            let health = Self.readMacOSHealth()
+            DispatchQueue.main.async { [weak self] in
+                guard let self, let health, health != self.macOSHealth else { return }
+                self.macOSHealth = health
+                self.onUpdate?()
+            }
+        }
+    }
 
     public let history: BatteryHistoryStore
     public private(set) var offState: OffStateRecorder?
@@ -153,6 +195,7 @@ public final class MonitorCore {
         loadMap()
         let interactive = !CommandLine.arguments.contains("--snapshot") && !CommandLine.arguments.contains("--export")
         buildSensors(inBackground: interactive)
+        updateMacOSHealth()
         refresh()
         scheduleTimer()
         defaultsObserver = NotificationCenter.default.addObserver(

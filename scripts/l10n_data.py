@@ -465,7 +465,6 @@ TR = {
     "Adapter serial number present": "Adaptör seri numarası mevcut",
     "Cell count matches this model": "Hücre sayısı bu modelle uyuşuyor",
     "Cell maker seen in genuine packs of this model": "Hücre üreticisi bu modelin orijinal paketlerinde görülmüş",
-    "Check battery": "Bataryayı kontrol et",
     "Chemistry ID matches this model": "Kimya kodu bu modelle uyuşuyor",
     "Connect the power adapter to check it.": "Kontrol için adaptörü takın.",
     "Consistent with a genuine part": "Orijinal parçayla uyumlu",
@@ -530,7 +529,6 @@ TR = {
     "Pack serial number present": "Paket seri numarası mevcut",
     "Power profiles match the genuine adapter": "Güç profilleri orijinal adaptörle uyuşuyor",
     "Rated power matches the name": "Etiket gücü adıyla uyuşuyor",
-    "Service recommended": "Servis önerilir",
     "Suspicious — check the part": "Şüpheli — parçayı kontrol edin",
     "Very low cycle count despite long operating time (reset or new pack?)":
         "Uzun çalışma süresine rağmen çok düşük döngü sayısı (sıfırlanmış veya yeni paket?)",

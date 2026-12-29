@@ -46,6 +46,11 @@ public struct MacOSBatteryHealth: Codable, Sendable, Equatable {
     /// e.g. "78%".
     public var maximumCapacity: String?
 
+    public init(condition: String?, maximumCapacity: String?) {
+        self.condition = condition
+        self.maximumCapacity = maximumCapacity
+    }
+
     /// Runs `system_profiler SPPowerDataType -json` (about a second).
     public static func read() -> MacOSBatteryHealth? {
         let process = Process()

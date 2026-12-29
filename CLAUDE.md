@@ -249,6 +249,11 @@ individual cores. Never name them per core ("P-core 1"). Use ids like
   (menu bar CPU temperature), at most every 5 s, timer tolerance 20 %. Battery history is
   recorded every 60 s regardless.
 - Menu bar CPU temperature = hottest `cpu` group sensor.
+- Battery service warning in the battery card of both panels (`MonitorCore.batteryWarning`): macOS' own condition when it is not
+  Good / Normal. IOPS publishes no condition on macOS 27 (checked on a pack with "Service Recommended"), so it is read with
+  system_profiler in the background, at launch and at most once an hour when the panel opens.
+  The raw value ("Check Battery", "Fair", "Poor") is shown untranslated in every language on purpose; macOS itself shows
+  all three as "Service Recommended". `-FixStatSampleBatteryCondition "Check Battery"` pretends one.
 - `HardwareProfile` (MacSensors): notebook / all-in-one (iMac) / desktop (Mac mini, Studio,
   Pro) from the product name, then the model identifier (recent Apple Silicon models are all
   `MacNN,N`), then lid / battery; plus `hasBattery` (`BatteryInstalled`). Without a battery
